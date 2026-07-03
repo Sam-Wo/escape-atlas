@@ -1,0 +1,19 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "ESCC_Visium_prepost (no accession identified)"
+system: "reference"
+therapeutic_axis: "icb"
+role: "reference"
+pmid: null
+modalities:
+  - "spatial transcriptomics (Visium / Visium HD)"
+conditions:
+  - "responder"
+  - "non-responder"
+  - "pre/post ICB"
+platform: "10x Visium / Visium HD"
+license: "UNCONFIRMED"
+source_url: ""
+verification_status: "unverified"
+n_cells: null
+notes: "REFERENCE (non-anchor): esophageal squamous cell carcinoma (ESCC) -- NOT an anchor system. Cited as a paired pre/post spatial-architecture example. NO ACCESSION IDENTIFIED at Phase 0 (rationale gives none). HUMAN CHECK: identify the specific ESCC Visium pre/post study + accession if this reference is wanted; otherwise drop. Lowest priority."

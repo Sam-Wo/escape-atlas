@@ -1,0 +1,84 @@
+# ESCAPE dataset config — GSE149383 (Aissa et al. 2021), EGFR-NSCLC #2
+# PC9 + ERLOTINIB Drop-seq TIME COURSE (Day 0->11). Different drug + platform than GSE150949
+# (osimertinib / 10x) -> a within-indication replication. No lineage barcodes -> the mechanism
+# module runs its no-lineage arm (signature back-projection + pseudotime).
+accession: "GSE149383"
+system: "egfr_nsclc"
+therapeutic_axis: "targeted"
+role: "anchor"
+pmid: "33712615"
+modalities:
+  - "scRNA-seq"
+conditions:
+  - "parental / drug-naive (sensitive)"
+  - "EGFR-TKI (erlotinib) drug-tolerant persister (Day 1-11 time-course)"
+platform: "Drop-seq scRNA-seq (PC9; GSM3972657-3972662, Day 0/1/2/4/9/11 erlotinib)"
+license: "NCBI GEO public; confirm reuse terms in Aissa et al. 2021 Nat Commun"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149383"
+verification_status: "verified"
+n_cells: null
+notes: "Aissa et al. Nat Commun 2021 (PMID 33712615). Using only the verified PC9 erlotinib Drop-seq time course (GSM titles confirmed 'Day N PC9 erlotinib') from the SuperSeries; other cell lines / patient / xenograft samples in the tar are intentionally excluded."
+
+parse:
+  loader: "multi_matrix"          # several genes x cells DGE matrices, one per timepoint
+  matrix_sep: "\t"
+  matrix_orientation: "genes_x_cells"
+  condition_col: "time_point"
+  sample_col: "sample_name"
+  patient_id: "PC9"
+  modality: "RNA"
+
+# individual GSM supplementary files (Drop-seq DGE); avoids the 322 MB RAW.tar
+download:
+  files:
+    - {name: "GSM3972657_D0.dge.txt.gz",  time_point: "0",  sample_name: "PC9_erl_D0",  url: "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3972nnn/GSM3972657/suppl/GSM3972657_D0.dge.txt.gz"}
+    - {name: "GSM3972658_D1.dge.txt.gz",  time_point: "1",  sample_name: "PC9_erl_D1",  url: "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3972nnn/GSM3972658/suppl/GSM3972658_D1.dge.txt.gz"}
+    - {name: "GSM3972659_D2.dge.txt.gz",  time_point: "2",  sample_name: "PC9_erl_D2",  url: "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3972nnn/GSM3972659/suppl/GSM3972659_D2.dge.txt.gz"}
+    - {name: "GSM3972660_D4.dge.txt.gz",  time_point: "4",  sample_name: "PC9_erl_D4",  url: "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3972nnn/GSM3972660/suppl/GSM3972660_D4.dge.txt.gz"}
+    - {name: "GSM3972661_D9.dge.txt.gz",  time_point: "9",  sample_name: "PC9_erl_D9",  url: "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3972nnn/GSM3972661/suppl/GSM3972661_D9.dge.txt.gz"}
+    - {name: "GSM3972662_D11.dge.txt.gz", time_point: "11", sample_name: "PC9_erl_D11", url: "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM3972nnn/GSM3972662/suppl/GSM3972662_D11.dge.txt.gz"}
+
+# time_point -> escape phase (targeted axis). Day0 = drug-naive; Day1-11 = erlotinib persisters.
+phase_map:
+  "0": "sensitive"
+  "1": "persister"
+  "2": "persister"
+  "4": "persister"
+  "9": "persister"
+  "11": "persister"
+
+qc:
+  min_genes_per_cell: 200
+  min_counts_per_cell: 500          # Drop-seq is sparser than 10x
+  max_pct_mito: 25.0
+  min_cells_per_gene: 3
+
+embed:
+  n_top_genes: 2000
+  n_pcs: 30
+  n_neighbors: 15
+  leiden_resolution: 1.0
+  random_state: 0
+
+analysis:
+  de_contrast: {group: "persister", reference: "sensitive"}
+  hallmark_gmt: "data/raw/_genesets/hallmark.gmt"
+  hallmark_url: "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020"
+  geneset_collection: "MSigDB_Hallmark_2020"
+  resistance_panel: ["EGFR","MET","AXL","NGFR","ERBB3","ABCB1","ALDH1A1","VIM",
+                     "ZEB1","SNAI2","NRG1","YAP1","CDH1","EPCAM","KRT5","SOX9"]
+
+mechanism:
+  lineage_barcode_col: "lineage_barcode"   # absent here -> no-lineage arm
+  na_tokens: ["NA", "0", "", "nan", "None"]
+  signature_top_n: 50
+  baseline_phase: "sensitive"
+  late_timepoint: "11"
+  clone_min_cells: 3
+  heritability_min_clone: 5
+  n_permutations: 200
+  n_null_genesets: 50            # back-projection null: random equal-size gene sets
+  primed_null_quantile: 0.95
+  random_state: 0
+
+dev_subsample: 0                  # small dataset -> always full

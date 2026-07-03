@@ -1,0 +1,19 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "BoeRaj2024_mel_spatial (PMID 39005406; deposit TBD)"
+system: "braf_melanoma"
+therapeutic_axis: "targeted"
+role: "reference"
+pmid: "39005406"
+modalities:
+  - "spatial transcriptomics"
+  - "scRNA-seq"
+conditions:
+  - "MAPK/BRAF-inhibitor sensitive vs resistant"
+  - "cell-line cNMF shared resistance programs + patient spatial context"
+platform: "spatial transcriptomics (platform TBD -- Visium/GeoMx) + scRNA-seq"
+license: "UNCONFIRMED (bioRxiv preprint)"
+source_url: "https://doi.org/10.1101/2024.06.30.601416"
+verification_status: "unverified"
+n_cells: null
+notes: "Melanoma therapy-resistance spatial study (Boe, Triandafillou, ... Raj; bioRxiv 2024.06.30.601416, PMID 39005406). Consensus-NMF shared intrinsic resistance programs across cell lines + microenvironment influence on intrinsic fates. ACCESSION UNVERIFIED: bioRxiv full text 403 to automated fetch; no GEO link via elink. HUMAN CHECK: retrieve GEO/Zenodo accession + spatial platform from the preprint's data-availability section. Spatial-architecture support for the BRAF-melanoma resistance-program story."

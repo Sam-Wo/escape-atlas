@@ -1,0 +1,165 @@
+{
+  "dataset": "GSE233203",
+  "system": "icb_nsclc",
+  "contrast": "resistant vs sensitive",
+  "bulk_view": {
+    "top_up": [
+      {
+        "gene": "CCDC80",
+        "log2fc": 2.9
+      },
+      {
+        "gene": "COL3A1",
+        "log2fc": 2.79
+      },
+      {
+        "gene": "FSTL1",
+        "log2fc": 2.54
+      },
+      {
+        "gene": "SPARC",
+        "log2fc": 2.37
+      },
+      {
+        "gene": "RARRES1",
+        "log2fc": 2.34
+      },
+      {
+        "gene": "CALB2",
+        "log2fc": 2.32
+      },
+      {
+        "gene": "PTGIS",
+        "log2fc": 2.31
+      },
+      {
+        "gene": "IGFBP4",
+        "log2fc": 2.29
+      },
+      {
+        "gene": "TPM1",
+        "log2fc": 2.23
+      },
+      {
+        "gene": "CALD1",
+        "log2fc": 2.16
+      },
+      {
+        "gene": "FILIP1L",
+        "log2fc": 2.15
+      },
+      {
+        "gene": "SERPINE1",
+        "log2fc": 2.12
+      },
+      {
+        "gene": "CYR61",
+        "log2fc": 2.09
+      },
+      {
+        "gene": "TAGLN",
+        "log2fc": 2.0
+      },
+      {
+        "gene": "PLOD2",
+        "log2fc": 1.96
+      }
+    ],
+    "top_down": [
+      {
+        "gene": "CD74",
+        "log2fc": -3.39
+      },
+      {
+        "gene": "HLA-DRA",
+        "log2fc": -2.88
+      },
+      {
+        "gene": "LYZ",
+        "log2fc": -2.71
+      },
+      {
+        "gene": "HLA-DRB1",
+        "log2fc": -2.36
+      },
+      {
+        "gene": "CTSS",
+        "log2fc": -2.32
+      },
+      {
+        "gene": "HLA-DQA1",
+        "log2fc": -2.29
+      },
+      {
+        "gene": "HLA-DPA1",
+        "log2fc": -1.99
+      },
+      {
+        "gene": "FTL",
+        "log2fc": -1.76
+      },
+      {
+        "gene": "FBP1",
+        "log2fc": -1.72
+      },
+      {
+        "gene": "CYBB",
+        "log2fc": -1.71
+      },
+      {
+        "gene": "HLA-DPB1",
+        "log2fc": -1.68
+      },
+      {
+        "gene": "C1QC",
+        "log2fc": -1.66
+      },
+      {
+        "gene": "FCER1G",
+        "log2fc": -1.65
+      },
+      {
+        "gene": "MMP9",
+        "log2fc": -1.64
+      },
+      {
+        "gene": "C1QB",
+        "log2fc": -1.63
+      }
+    ],
+    "n_de_genes_abs_log2fc_gt1": 161
+  },
+  "composition": {
+    "by_phase": {
+      "resistant": {
+        "Fibroblast": 0.476,
+        "Immune": 0.032,
+        "Malignant (epithelial)": 0.491
+      },
+      "sensitive": {
+        "Fibroblast": 0.188,
+        "Immune": 0.463,
+        "Malignant (epithelial)": 0.349
+      }
+    },
+    "dominant_shift": {
+      "cell_type": "Immune",
+      "sensitive_frac": 0.463,
+      "resistant_frac": 0.032,
+      "delta": 0.431
+    },
+    "composition_shift": 0.431
+  },
+  "escape_score_by_phase": {
+    "sensitive": -0.275,
+    "resistant": 0.649
+  },
+  "single_cell_origin": {
+    "call": "pre_existing (EXPLORATORY, composition-controlled)",
+    "interpretation": "Non-responder malignant cells carry a PRE-EXISTING tumor-intrinsic immune-evasion + EMT program at baseline: MHC-II antigen presentation down (CD74/HLA-DR), IFN response down (IRF1 p=0.02, JAK2 p=0.00), EMT up (VIM/AXL). The naive whole-sample call was a fibroblast-vs-immune COMPOSITION artifact and is retracted."
+  },
+  "bulk_would_conclude": "pseudobulk resistant-vs-sensitive DE headlines UP: CCDC80, COL3A1, FSTL1, SPARC, RARRES1, CALB2; DOWN: CD74, HLA-DRA, LYZ, HLA-DRB1, CTSS, HLA-DQA1 -- a bulk analyst reads this as an ACQUIRED resistance program (signature up in resistant).",
+  "single_cell_shows": "but 43% of that is a COMPOSITION shift: 'Immune' goes 46% -> 3% of cells; and lineage calls the origin 'pre_existing (EXPLORATORY, composition-controlled)', not simply acquired. Bulk cannot separate a proportion shift from every cell reprogramming, nor selection from induction.",
+  "verdict": "bulk != single-cell: composition shift + origin misread",
+  "note": "Pseudobulk here uses the same FC-only method a bulk resistance paper would; the point is that the SAME cells give a different mechanistic conclusion at single-cell + lineage resolution. See docs/outline.md (claims ledger)."
+}

@@ -1,0 +1,19 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "Bassez2021_BIOKEY (EGA; not GEO)"
+system: "reference"
+therapeutic_axis: "icb"
+role: "reference"
+pmid: "33958794"
+modalities:
+  - "scRNA-seq"
+  - "scTCR-seq"
+conditions:
+  - "pre-anti-PD-1 (on neoadjuvant chemo)"
+  - "post-anti-PD-1"
+platform: "10x Genomics scRNA + scTCR"
+license: "CONTROLLED-ACCESS (EGA) -- Data Access Committee approval required; do NOT redistribute"
+source_url: "http://biokey.lambrechtslab.org  (raw: EGA, literature cites EGAS00001004809)"
+verification_status: "unverified"
+n_cells: null
+notes: "REFERENCE (non-anchor): BREAST cancer anti-PD-1 (neoadjuvant) pre/post fine-needle biopsies (Bassez et al. Nat Med 2021, PMID 33958794; 'BIOKEY'). NOT on GEO -- raw data is EGA controlled-access (cited EGAS00001004809; CONFIRM). UNVERIFIED: EGA records are not checkable via E-utilities and require a DAC. USE: external ICB pre/post concordance reference only."

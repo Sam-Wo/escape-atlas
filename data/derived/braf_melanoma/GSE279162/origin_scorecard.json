@@ -1,0 +1,93 @@
+{
+  "dataset": "GSE279162",
+  "system": "braf_melanoma",
+  "n_cells": 48808,
+  "has_lineage": true,
+  "origin_call": "pre_existing",
+  "interpretation": "escape FATE is heritable (clone R2=14% after gate control, p=0); pre-existing back-projection withheld (depth-confounded baseline); induction NOT independently testable (no real time course).  => origin: pre_existing.",
+  "caveats": [
+    "baseline depth is 4.06x treated-cell median; self-signature pre-existing (back-projection) test is depth-confounded and is NOT used for the origin call -- induced/clonal evidence is relied on instead",
+    "no real treatment time course -> INDUCTION is not independently testable (within-clone drift along the defining contrast would be circular); this design resolves the pre-existing / heritable axis, not induction",
+    "baseline spans multiple samples (cell lines); pre-existing test is reported batch-controlled (strongest within-sample result)"
+  ],
+  "pre_existing": {
+    "back_projection": {
+      "n_baseline": 9082,
+      "tail_fraction": 0.047786831094472584,
+      "z": 2.0,
+      "null_tail_mean": 0.028242677824267783,
+      "enrichment": 1.692007797270955,
+      "p_value": 0.0,
+      "n_null_genesets": 50,
+      "per_sample": [
+        {
+          "n_baseline": 2061,
+          "tail_fraction": 0.048520135856380396,
+          "z": 2.0,
+          "null_tail_mean": 0.027481804949053862,
+          "enrichment": 1.7655367231638415,
+          "p_value": 0.0,
+          "n_null_genesets": 50,
+          "sample": "WM989_naive1"
+        },
+        {
+          "n_baseline": 2882,
+          "tail_fraction": 0.045454545454545456,
+          "z": 2.0,
+          "null_tail_mean": 0.02953504510756419,
+          "enrichment": 1.5390037593984964,
+          "p_value": 0.0,
+          "n_null_genesets": 50,
+          "sample": "WM989_naive2"
+        },
+        {
+          "n_baseline": 4139,
+          "tail_fraction": 0.04904566320367239,
+          "z": 2.0,
+          "null_tail_mean": 0.027359265523073207,
+          "enrichment": 1.7926527728717767,
+          "p_value": 0.0,
+          "n_null_genesets": 50,
+          "sample": "WM989_naive3"
+        }
+      ],
+      "batch_controlled": {
+        "sample": "WM989_naive1",
+        "enrichment": 1.7655367231638415,
+        "tail_fraction": 0.048520135856380396,
+        "p_value": 0.0
+      }
+    },
+    "survivor_priming": {
+      "n_baseline_survivor": 4824,
+      "n_baseline_nonsurvivor": 1853,
+      "median_survivor": -0.10592504914273915,
+      "median_nonsurvivor": -0.09032401723960015,
+      "effect_cles": 0.45607555405201017,
+      "p_value": 0.999999987036542
+    },
+    "heritability": {
+      "r2_clone": 0.8097459179281571,
+      "p_value": 0.0,
+      "null_mean": 0.014614972406373541,
+      "n_clones": 215,
+      "n_cells": 14741,
+      "r2_clone_gate_ctrl": 0.13682934396223442,
+      "p_value_gate_ctrl": 0.0
+    }
+  },
+  "induced": {
+    "pseudotime_spearman_time": null,
+    "pseudotime_spearman_score": 0.6989570310652419,
+    "within_clone_drift": {
+      "n_shared_clones": 530,
+      "median_drift": 0.7241959428961723,
+      "frac_up": 0.9981132075471698,
+      "p_value": 8.4564803366859e-89
+    }
+  },
+  "controls": [
+    "back-projection vs random equal-size gene sets",
+    "heritability vs label-permuted null (gate-controlled)"
+  ]
+}

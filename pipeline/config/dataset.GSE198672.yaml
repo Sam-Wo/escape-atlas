@@ -1,0 +1,18 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "GSE198672"
+system: "egfr_nsclc"
+therapeutic_axis: "targeted"
+role: "rejected"
+pmid: "36535627"
+modalities:
+  - "microarray"
+conditions:
+  - "vehicle"
+  - "erlotinib drug-tolerant persister (in-vivo PDX)"
+platform: "Illumina HumanHT-12 V4 BeadChip (GPL10558); MICROARRAY"
+license: "NCBI GEO public"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198672"
+verification_status: "rejected"
+n_cells: null
+notes: "REJECTED: MICROARRAY ('Expression profiling by array', GPL10558) and explicitly 'bulk population transcriptome' of EGFR-mut LUAD PDX drug-tolerant persisters (8 samples; PMID 36535627). Not single-cell. Possible external bulk validation only."

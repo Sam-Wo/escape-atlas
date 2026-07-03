@@ -1,0 +1,22 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "CellRep2024_mel_ICB_multiomics (PMID 38944836; deposit TBD)"
+system: "braf_melanoma"
+therapeutic_axis: "icb"
+role: "multimodal_showcase"
+pmid: "38944836"
+modalities:
+  - "scRNA-seq"
+  - "CITE-seq"
+  - "CODEX/PhenoCycler (40-plex spatial protein)"
+conditions:
+  - "innate (primary) resistance"
+  - "acquired resistance"
+  - "response"
+  - "longitudinal pre/on/post ICB (anti-PD-1 +/- anti-CTLA-4)"
+platform: "10x CITE-seq (RNA + ADT surface protein) + Akoya PhenoCycler/CODEX 40-plex imaging"
+license: "UNCONFIRMED -- patient data likely controlled-access (dbGaP/EGA); processed data possibly Zenodo/GitHub"
+source_url: "https://doi.org/10.1016/j.celrep.2024.114392"
+verification_status: "unverified"
+n_cells: null
+notes: "MULTIMODAL SHOWCASE (rationale section 5.3; PLAN Phase 5). Modality CONFIRMED multimodal: abstract states CITE-seq + 40-plex PhenoCycler in metastatic melanoma (innate vs acquired resistance vs response); emergence of MITF+SPARCL1+ and CENPF+ subclones; Europe PMC text-mined a large CITE/CODEX antibody panel. ACCESSION UNVERIFIED: not in GEO; cell.com / sciencedirect / bioRxiv all 403 to automated fetch; not OA in Europe PMC. HUMAN CHECK (BLOCKING for the Done-when multimodal criterion): open the paper's 'Data and code availability' section to retrieve the deposit ID(s) (dbGaP phs / EGA / Zenodo / GitHub), confirm license, patient/timepoint design, and per-modality cell counts. Newer alternative lead: Cell Reports Medicine 2026 S2666-3791(26)00133-3 ('longitudinal multi-omic atlas ... immunosuppressive ecosystem in resistant melanoma')."

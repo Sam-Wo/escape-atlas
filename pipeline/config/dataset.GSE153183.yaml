@@ -1,0 +1,18 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "GSE153183"
+system: "egfr_nsclc"
+therapeutic_axis: "targeted"
+role: "rejected"
+pmid: null
+modalities:
+  - "bulk-RNA-seq"
+conditions:
+  - "parental PC9"
+  - "osimertinib drug-tolerant persister (9-day, 2 uM)"
+platform: "Illumina HiSeq X Ten (GPL20795); BULK RNA-seq"
+license: "NCBI GEO public"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153183"
+verification_status: "rejected"
+n_cells: null
+notes: "REJECTED for the scRNA spine: BULK RNA-seq (only 4 samples; 'RNAseq gene expression profiling ... parental PC9 vs PC9 DTP'). Not single-cell. RETAIN as a pseudobulk/validation reference for the EGFR persister contrast (Phase 4 pseudobulk DE)."

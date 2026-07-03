@@ -1,0 +1,35 @@
+# ESCAPE system config — BRAF V600 melanoma
+# System-level knobs ONLY. Per-dataset specifics live in dataset.<accession>.yaml.
+# Guardrail: system differences belong in config, not code.
+system: braf_melanoma
+display_name: "BRAF V600 melanoma"
+cancer_type: "Cutaneous melanoma"
+oncogenic_driver: "BRAF V600E/K"
+therapies:
+  - "BRAF inhibitor + MEK inhibitor (targeted)"
+  - "anti-PD-1 / anti-CTLA-4 (immune checkpoint blockade)"
+
+# This system carries TWO therapeutic axes. Do NOT conflate them when labeling cells.
+therapeutic_axes:
+  targeted:
+    phase_labels: ["sensitive", "persister", "resistant"]
+    description: "BRAFi/MEKi: sensitive -> drug-tolerant persister / plastic state -> resistance (largely non-genetic)."
+  icb:
+    phase_labels: ["pre", "on", "post"]
+    description: "Immune checkpoint blockade longitudinal axis. The multimodal (CITE-seq + spatial) showcase rides this axis."
+
+integration:
+  primary: "scvi"
+  fallback: "harmony"
+  batch_key: "dataset_id"
+
+default_qc:
+  min_genes_per_cell: null
+  max_pct_mito: null
+
+notes: >-
+  Carries both a targeted axis (BRAFi persister/plasticity) and an ICB axis.
+  Verified scRNA: GSE108383 (BRAFi, targeted), GSE115978 (Jerby-Arnon, ICB),
+  GSE120575 (Sade-Feldman, ICB). The multimodal showcase (Cell Reports 2024,
+  PMID 38944836) is identified but its data accession is UNVERIFIED — see
+  dataset.CellRep2024_mel_ICB_multiomics.yaml.

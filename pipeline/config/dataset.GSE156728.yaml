@@ -1,0 +1,18 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "GSE156728"
+system: "reference"
+therapeutic_axis: "icb"
+role: "reference"
+pmid: "34914499"
+modalities:
+  - "scRNA-seq"
+  - "scTCR-seq"
+conditions:
+  - "pan-cancer tumor-infiltrating T cells (16 cancer types)"
+platform: "Illumina HiSeq 4000 / HiSeq X Ten (GPL20301;20795); scRNA + scTCR"
+license: "NCBI GEO public; Zheng et al. 2021 Science"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156728"
+verification_status: "verified"
+n_cells: null
+notes: "REFERENCE (non-anchor): pan-cancer tumor-infiltrating T-cell atlas (Zheng et al. Science 2021, PMID 34914499). USE: external concordance reference for a shared T-cell stress-response state. HUMAN CHECK: match the rationale's specific 'stress-response state linked to resistance across 16 cancers' to the exact cluster/signature before using as a control."

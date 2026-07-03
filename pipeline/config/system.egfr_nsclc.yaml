@@ -1,0 +1,33 @@
+# ESCAPE system config — EGFR-mutant NSCLC
+# System-level knobs ONLY. Per-dataset specifics live in dataset.<accession>.yaml.
+# Guardrail: system differences belong in config, not code.
+system: egfr_nsclc
+display_name: "EGFR-mutant NSCLC"
+cancer_type: "Lung adenocarcinoma (NSCLC)"
+oncogenic_driver: "EGFR (exon-19 del / L858R; resistance: C797S, MET amp, EMT, histologic transformation)"
+therapies:
+  - "erlotinib (1st-gen EGFR-TKI)"
+  - "osimertinib (3rd-gen EGFR-TKI)"
+
+# Therapeutic axes present in this system + their phase-label vocabularies.
+# cells.parquet.phase_label must be drawn from the axis a given dataset belongs to.
+therapeutic_axes:
+  targeted:
+    phase_labels: ["sensitive", "persister", "resistant"]
+    description: "Drug-naive sensitive -> drug-tolerant persister (DTP) -> stable resistance under EGFR-TKI."
+  # No primary ICB axis for EGFR NSCLC in this MVP.
+
+integration:
+  primary: "scvi"          # scVI within-system batch correction (Phase 2)
+  fallback: "harmony"      # harmonypy, lighter option
+  batch_key: "dataset_id"  # integrate ACROSS datasets, WITHIN the system
+
+default_qc:
+  # Placeholders — finalized per dataset at QC (Phase 1+). Not ground truth.
+  min_genes_per_cell: null
+  max_pct_mito: null
+
+notes: >-
+  Cleanest sensitive->persister->resistant axis. Verified scRNA datasets:
+  GSE149383 (erlotinib persisters), GSE150949 (osimertinib cycling persisters).
+  Rejected at Phase 0: GSE153183 (bulk RNA-seq), GSE198672 (microarray, bulk PDX).

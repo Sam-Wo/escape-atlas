@@ -1,0 +1,37 @@
+# ===== ESCAPE .gitignore =====
+# Raw and intermediate single-cell data are HOMELAB-ONLY and NEVER committed.
+# Only data/derived/ (lightweight parquet/arrow/json) is tracked.
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+
+# Safety net: never commit raw single-cell matrices/objects anywhere in the tree.
+*.h5ad
+*.h5
+*.loom
+*.mtx
+*.mtx.gz
+*.fastq
+*.fastq.gz
+*.bam
+
+# Python / environments
+__pycache__/
+*.py[cod]
+.venv/
+env/.venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code personal/local settings (shared .claude/ config may be committed; this is per-user)
+.claude/settings.local.json
+
+# stray download / temp artifacts
+*.part

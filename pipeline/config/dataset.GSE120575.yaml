@@ -1,0 +1,20 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "GSE120575"
+system: "braf_melanoma"
+therapeutic_axis: "icb"
+role: "anchor"
+pmid: "30388456"
+modalities:
+  - "scRNA-seq"
+conditions:
+  - "responder"
+  - "non-responder"
+  - "pre-treatment"
+  - "post-treatment (ICB: anti-PD-1 / anti-CTLA-4)"
+platform: "Illumina NextSeq 500 (GPL18573); SMART-seq2 scRNA-seq"
+license: "NCBI GEO public; Sade-Feldman et al. 2018 Cell -- CHECK reuse terms"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120575"
+verification_status: "verified"
+n_cells: 16291
+notes: "Sade-Feldman et al. Cell 2018 (PMID 30388456). 16,291 immune cells from 48 melanoma samples, ICB responders vs non-responders; defines predictive CD8 T-cell states (TCF7+). Immune-cell-focused (sorted CD45+) -> limited malignant content. HUMAN CHECK: confirm per-sample response group + pre/post mapping from supp."

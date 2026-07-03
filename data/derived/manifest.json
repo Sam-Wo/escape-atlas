@@ -1,0 +1,351 @@
+{
+  "schema_version": "0.1.0",
+  "generated": "Phase 0 reconnaissance (2026-06-30)",
+  "served_systems": [
+    "egfr_nsclc",
+    "braf_melanoma"
+  ],
+  "note": "Dataset registry. verification_status in {verified, unverified, rejected}. system='reference' marks non-anchor external references (different cancer or unverifiable deposit); these are NOT served-layer partitions. Facts confirmed via NCBI E-utilities (db=gds/pubmed) + Europe PMC unless a note says otherwise. Cell counts (n_cells) only populated when explicitly confirmed -- not fabricated.",
+  "datasets": [
+    {
+      "accession": "GSE149383",
+      "system": "egfr_nsclc",
+      "modalities": [
+        "scRNA-seq"
+      ],
+      "n_cells": 2275,
+      "conditions": [
+        "parental / drug-naive (sensitive)",
+        "EGFR-TKI (erlotinib) drug-tolerant persister (time-course)"
+      ],
+      "platform": "Illumina NextSeq 500 (GPL18573); droplet (inDrop) scRNA-seq",
+      "license": "NCBI GEO public; confirm reuse terms in Aissa et al. 2021 Nat Commun",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149383",
+      "verification_status": "verified",
+      "notes": "Aissa et al. Nat Commun 2021 (PMID 33712615). SuperSeries (33 GSM across subseries); single-cell transcriptional changes under drug tolerance. HUMAN CHECK: enumerate subseries to map samples -> sensitive/persister timepoints; SuperSeries may include non-EGFR cell lines that must be subset to PC9/EGFR. Cell counts finalize at QC.",
+      "has_derived": true,
+      "derived": {
+        "cells": "egfr_nsclc/GSE149383/cells.parquet",
+        "markers": "egfr_nsclc/GSE149383/markers.parquet",
+        "de_persister_vs_sensitive": "egfr_nsclc/GSE149383/de_persister_vs_sensitive.parquet",
+        "gsea_persister_vs_sensitive": "egfr_nsclc/GSE149383/gsea_persister_vs_sensitive.parquet",
+        "cluster_summary": "egfr_nsclc/GSE149383/cluster_summary.parquet",
+        "resistance_markers_by_phase": "egfr_nsclc/GSE149383/resistance_markers_by_phase.parquet",
+        "programs": "egfr_nsclc/GSE149383/programs.parquet",
+        "origin_scorecard": "egfr_nsclc/GSE149383/origin_scorecard.json",
+        "bulk_vs_sc": "bulk_vs_sc.json"
+      }
+    },
+    {
+      "accession": "GSE150949",
+      "system": "egfr_nsclc",
+      "modalities": [
+        "scRNA-seq"
+      ],
+      "n_cells": 56419,
+      "conditions": [
+        "parental",
+        "non-cycling persister",
+        "cycling persister (proliferative under constitutive drug)"
+      ],
+      "platform": "Illumina HiSeq X Ten (GPL20795); 10x Genomics scRNA-seq + expressed-barcode lineage tracing (Watermelon)",
+      "license": "NCBI GEO public; confirm reuse terms in Oren et al. 2021 Nature",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150949",
+      "verification_status": "verified",
+      "notes": "Oren et al. Nature 2021 (PMID 34381210). 'Watermelon'-barcoded PC9 (EGFR-mut NSCLC) under osimertinib; distinguishes cycling vs non-cycling persisters. 19 libraries. HUMAN CHECK: exact cell count (rationale cites ~8,139 cycling cells -- NOT confirmed on GEO metadata); confirm per-sample drug.",
+      "has_derived": true,
+      "derived": {
+        "cells": "egfr_nsclc/GSE150949/cells.parquet",
+        "markers": "egfr_nsclc/GSE150949/markers.parquet",
+        "de_persister_vs_sensitive": "egfr_nsclc/GSE150949/de_persister_vs_sensitive.parquet",
+        "gsea_persister_vs_sensitive": "egfr_nsclc/GSE150949/gsea_persister_vs_sensitive.parquet",
+        "cluster_summary": "egfr_nsclc/GSE150949/cluster_summary.parquet",
+        "resistance_markers_by_phase": "egfr_nsclc/GSE150949/resistance_markers_by_phase.parquet",
+        "clones": "egfr_nsclc/GSE150949/clones.parquet",
+        "programs": "egfr_nsclc/GSE150949/programs.parquet",
+        "origin_scorecard": "egfr_nsclc/GSE150949/origin_scorecard.json",
+        "bulk_vs_sc": "bulk_vs_sc.json"
+      }
+    },
+    {
+      "accession": "GSE108383",
+      "system": "braf_melanoma",
+      "modalities": [
+        "scRNA-seq"
+      ],
+      "n_cells": 327,
+      "conditions": [
+        "BRAFi-naive (sensitive)",
+        "BRAFi-treated / resistant (emergent)"
+      ],
+      "platform": "Illumina NextSeq 500 (GPL18573); SMART-seq/Fluidigm + 10x Genomics scRNA-seq",
+      "license": "NCBI GEO public; confirm reuse terms in originating publication (PMID 30061114)",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108383",
+      "verification_status": "verified",
+      "notes": "PMID 30061114 (SAKE). A375 & 451Lu BRAF-V600E melanoma under BRAF inhibitor; resistant cells emerge from rare pre-existing subpopulations. This record is the Fluidigm subseries (327 cells); a 10x subseries also exists -- combine at QC. HUMAN CHECK: map samples -> sensitive vs resistant + drug/dose/timepoint.",
+      "has_derived": true,
+      "derived": {
+        "cells": "braf_melanoma/GSE108383/cells.parquet",
+        "markers": "braf_melanoma/GSE108383/markers.parquet",
+        "de_persister_vs_sensitive": "braf_melanoma/GSE108383/de_persister_vs_sensitive.parquet",
+        "gsea_persister_vs_sensitive": "braf_melanoma/GSE108383/gsea_persister_vs_sensitive.parquet",
+        "cluster_summary": "braf_melanoma/GSE108383/cluster_summary.parquet",
+        "resistance_markers_by_phase": "braf_melanoma/GSE108383/resistance_markers_by_phase.parquet",
+        "programs": "braf_melanoma/GSE108383/programs.parquet",
+        "origin_scorecard": "braf_melanoma/GSE108383/origin_scorecard.json",
+        "bulk_vs_sc": "bulk_vs_sc.json"
+      }
+    },
+    {
+      "accession": "GSE115978",
+      "system": "braf_melanoma",
+      "modalities": [
+        "scRNA-seq"
+      ],
+      "n_cells": 7186,
+      "conditions": [
+        "treatment-naive",
+        "post-ICI (anti-PD-1 / anti-CTLA-4)",
+        "malignant resistance program: T-cell-excluded ('cold') vs infiltrated"
+      ],
+      "platform": "Illumina NextSeq 500 (GPL18573); SMART-seq2 scRNA-seq",
+      "license": "NCBI GEO public; Jerby-Arnon et al. 2018 Cell -- CHECK reuse terms",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115978",
+      "verification_status": "verified",
+      "notes": "Jerby-Arnon et al. Cell 2018 (PMID 30388455). 31 melanoma tumors, ~7,186 SMART-seq2 cells (each cell deposited as a GSM -> n_cells~=7186). Cancer-cell-intrinsic resistance program predicting anti-PD-1 response. NOTE: rationale cited 'matched spatial protein' -- the GEO scRNA deposit is RNA-only; the spatial/protein companion must be located separately (do NOT assume multimodal from this accession). Mirror: Broad Single Cell Portal SCP109."
+    },
+    {
+      "accession": "GSE120575",
+      "system": "braf_melanoma",
+      "modalities": [
+        "scRNA-seq"
+      ],
+      "n_cells": 16291,
+      "conditions": [
+        "responder",
+        "non-responder",
+        "pre-treatment",
+        "post-treatment (ICB: anti-PD-1 / anti-CTLA-4)"
+      ],
+      "platform": "Illumina NextSeq 500 (GPL18573); SMART-seq2 scRNA-seq",
+      "license": "NCBI GEO public; Sade-Feldman et al. 2018 Cell -- CHECK reuse terms",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120575",
+      "verification_status": "verified",
+      "notes": "Sade-Feldman et al. Cell 2018 (PMID 30388456). 16,291 immune cells from 48 melanoma samples, ICB responders vs non-responders; defines predictive CD8 T-cell states (TCF7+). Immune-cell-focused (sorted CD45+) -> limited malignant content. HUMAN CHECK: confirm per-sample response group + pre/post mapping from supp."
+    },
+    {
+      "accession": "GSE153183",
+      "system": "egfr_nsclc",
+      "modalities": [
+        "bulk-RNA-seq"
+      ],
+      "n_cells": null,
+      "conditions": [
+        "parental PC9",
+        "osimertinib drug-tolerant persister (9-day, 2 uM)"
+      ],
+      "platform": "Illumina HiSeq X Ten (GPL20795); BULK RNA-seq",
+      "license": "NCBI GEO public",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153183",
+      "verification_status": "rejected",
+      "notes": "REJECTED for the scRNA spine: BULK RNA-seq (only 4 samples; 'RNAseq gene expression profiling ... parental PC9 vs PC9 DTP'). Not single-cell. RETAIN as a pseudobulk/validation reference for the EGFR persister contrast (Phase 4 pseudobulk DE)."
+    },
+    {
+      "accession": "GSE198672",
+      "system": "egfr_nsclc",
+      "modalities": [
+        "microarray"
+      ],
+      "n_cells": null,
+      "conditions": [
+        "vehicle",
+        "erlotinib drug-tolerant persister (in-vivo PDX)"
+      ],
+      "platform": "Illumina HumanHT-12 V4 BeadChip (GPL10558); MICROARRAY",
+      "license": "NCBI GEO public",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198672",
+      "verification_status": "rejected",
+      "notes": "REJECTED: MICROARRAY ('Expression profiling by array', GPL10558) and explicitly 'bulk population transcriptome' of EGFR-mut LUAD PDX drug-tolerant persisters (8 samples; PMID 36535627). Not single-cell. Possible external bulk validation only."
+    },
+    {
+      "accession": "GSE123813",
+      "system": "reference",
+      "modalities": [
+        "scRNA-seq",
+        "scTCR-seq"
+      ],
+      "n_cells": null,
+      "conditions": [
+        "pre-anti-PD-1",
+        "post-anti-PD-1"
+      ],
+      "platform": "Illumina MiSeq/NextSeq500/HiSeq4000 (GPL15520;18573;20301); paired 10x scRNA + scTCR",
+      "license": "NCBI GEO public; Yost et al. 2019 Nat Med",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123813",
+      "verification_status": "verified",
+      "notes": "REFERENCE (non-anchor): basal/squamous cell carcinoma (SKIN) -- NOT melanoma or NSCLC, belongs to neither anchor system. Facts verified: paired scRNA+scTCR, BCC pre/post anti-PD-1, clonal replacement of exhausted CD8 T cells (Yost et al. Nat Med 2019, PMID 31359002). USE: external scTCR clonal-dynamics concordance reference only. Human decision needed on inclusion."
+    },
+    {
+      "accession": "GSE156728",
+      "system": "reference",
+      "modalities": [
+        "scRNA-seq",
+        "scTCR-seq"
+      ],
+      "n_cells": null,
+      "conditions": [
+        "pan-cancer tumor-infiltrating T cells (16 cancer types)"
+      ],
+      "platform": "Illumina HiSeq 4000 / HiSeq X Ten (GPL20301;20795); scRNA + scTCR",
+      "license": "NCBI GEO public; Zheng et al. 2021 Science",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156728",
+      "verification_status": "verified",
+      "notes": "REFERENCE (non-anchor): pan-cancer tumor-infiltrating T-cell atlas (Zheng et al. Science 2021, PMID 34914499). USE: external concordance reference for a shared T-cell stress-response state. HUMAN CHECK: match the rationale's specific 'stress-response state linked to resistance across 16 cancers' to the exact cluster/signature before using as a control."
+    },
+    {
+      "accession": "Bassez2021_BIOKEY (EGA; not GEO)",
+      "system": "reference",
+      "modalities": [
+        "scRNA-seq",
+        "scTCR-seq"
+      ],
+      "n_cells": null,
+      "conditions": [
+        "pre-anti-PD-1 (on neoadjuvant chemo)",
+        "post-anti-PD-1"
+      ],
+      "platform": "10x Genomics scRNA + scTCR",
+      "license": "CONTROLLED-ACCESS (EGA) -- Data Access Committee approval required; do NOT redistribute",
+      "source_url": "http://biokey.lambrechtslab.org  (raw: EGA, literature cites EGAS00001004809)",
+      "verification_status": "unverified",
+      "notes": "REFERENCE (non-anchor): BREAST cancer anti-PD-1 (neoadjuvant) pre/post fine-needle biopsies (Bassez et al. Nat Med 2021, PMID 33958794; 'BIOKEY'). NOT on GEO -- raw data is EGA controlled-access (cited EGAS00001004809; CONFIRM). UNVERIFIED: EGA records are not checkable via E-utilities and require a DAC. USE: external ICB pre/post concordance reference only."
+    },
+    {
+      "accession": "CellRep2024_mel_ICB_multiomics (PMID 38944836; deposit TBD)",
+      "system": "braf_melanoma",
+      "modalities": [
+        "scRNA-seq",
+        "CITE-seq",
+        "CODEX/PhenoCycler (40-plex spatial protein)"
+      ],
+      "n_cells": null,
+      "conditions": [
+        "innate (primary) resistance",
+        "acquired resistance",
+        "response",
+        "longitudinal pre/on/post ICB (anti-PD-1 +/- anti-CTLA-4)"
+      ],
+      "platform": "10x CITE-seq (RNA + ADT surface protein) + Akoya PhenoCycler/CODEX 40-plex imaging",
+      "license": "UNCONFIRMED -- patient data likely controlled-access (dbGaP/EGA); processed data possibly Zenodo/GitHub",
+      "source_url": "https://doi.org/10.1016/j.celrep.2024.114392",
+      "verification_status": "unverified",
+      "notes": "MULTIMODAL SHOWCASE (rationale section 5.3; PLAN Phase 5). Modality CONFIRMED multimodal: abstract states CITE-seq + 40-plex PhenoCycler in metastatic melanoma (innate vs acquired resistance vs response); emergence of MITF+SPARCL1+ and CENPF+ subclones; Europe PMC text-mined a large CITE/CODEX antibody panel. ACCESSION UNVERIFIED: not in GEO; cell.com / sciencedirect / bioRxiv all 403 to automated fetch; not OA in Europe PMC. HUMAN CHECK (BLOCKING for the Done-when multimodal criterion): open the paper's 'Data and code availability' section to retrieve the deposit ID(s) (dbGaP phs / EGA / Zenodo / GitHub), confirm license, patient/timepoint design, and per-modality cell counts. Newer alternative lead: Cell Reports Medicine 2026 S2666-3791(26)00133-3 ('longitudinal multi-omic atlas ... immunosuppressive ecosystem in resistant melanoma')."
+    },
+    {
+      "accession": "BoeRaj2024_mel_spatial (PMID 39005406; deposit TBD)",
+      "system": "braf_melanoma",
+      "modalities": [
+        "spatial transcriptomics",
+        "scRNA-seq"
+      ],
+      "n_cells": null,
+      "conditions": [
+        "MAPK/BRAF-inhibitor sensitive vs resistant",
+        "cell-line cNMF shared resistance programs + patient spatial context"
+      ],
+      "platform": "spatial transcriptomics (platform TBD -- Visium/GeoMx) + scRNA-seq",
+      "license": "UNCONFIRMED (bioRxiv preprint)",
+      "source_url": "https://doi.org/10.1101/2024.06.30.601416",
+      "verification_status": "unverified",
+      "notes": "Melanoma therapy-resistance spatial study (Boe, Triandafillou, ... Raj; bioRxiv 2024.06.30.601416, PMID 39005406). Consensus-NMF shared intrinsic resistance programs across cell lines + microenvironment influence on intrinsic fates. ACCESSION UNVERIFIED: bioRxiv full text 403 to automated fetch; no GEO link via elink. HUMAN CHECK: retrieve GEO/Zenodo accession + spatial platform from the preprint's data-availability section. Spatial-architecture support for the BRAF-melanoma resistance-program story."
+    },
+    {
+      "accession": "ESCC_Visium_prepost (no accession identified)",
+      "system": "reference",
+      "modalities": [
+        "spatial transcriptomics (Visium / Visium HD)"
+      ],
+      "n_cells": null,
+      "conditions": [
+        "responder",
+        "non-responder",
+        "pre/post ICB"
+      ],
+      "platform": "10x Visium / Visium HD",
+      "license": "UNCONFIRMED",
+      "source_url": "",
+      "verification_status": "unverified",
+      "notes": "REFERENCE (non-anchor): esophageal squamous cell carcinoma (ESCC) -- NOT an anchor system. Cited as a paired pre/post spatial-architecture example. NO ACCESSION IDENTIFIED at Phase 0 (rationale gives none). HUMAN CHECK: identify the specific ESCC Visium pre/post study + accession if this reference is wanted; otherwise drop. Lowest priority."
+    },
+    {
+      "accession": "GSE279162",
+      "system": "braf_melanoma",
+      "modalities": [
+        "scRNA-seq"
+      ],
+      "conditions": [
+        "untreated WM989 (sensitive; 3 replicates)",
+        "dabrafenib (BRAFi) resistant",
+        "trametinib (MEKi) resistant",
+        "cisplatin (DNA-crosslink chemo) resistant",
+        "doxorubicin (topo-II chemo) resistant"
+      ],
+      "platform": "10x Genomics scRNA-seq (WM989 BRAF-V600E melanoma; CellRanger MTX)",
+      "license": "NCBI GEO public; confirm reuse terms in originating publication (Cell Genomics 2026)",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279162",
+      "verification_status": "verified",
+      "notes": "FateMap WM989 BRAF-V600E; one barcoded naive population split across drugs. Ingested: naive x3 (2356/3186/4508 cells), dabrafenib 9910, trametinib 16882, + CHEMO arms cisplatin (GSM8563006) & doxorubicin (GSM8563007). Non-drug stress arms CoCl2 (GSM8563004) / Acid (GSM8563005) excluded. Per-cell clones from Custom FateMap 'Lin' features (argmax) -> lineage arm DOES run (heritability + survivor-priming). Cross-class convergence: are the same clones/states resistant to targeted AND chemo?",
+      "n_cells": 48808,
+      "has_derived": true,
+      "derived": {
+        "cells": "braf_melanoma/GSE279162/cells.parquet",
+        "markers": "braf_melanoma/GSE279162/markers.parquet",
+        "de_persister_vs_sensitive": "braf_melanoma/GSE279162/de_persister_vs_sensitive.parquet",
+        "gsea_persister_vs_sensitive": "braf_melanoma/GSE279162/gsea_persister_vs_sensitive.parquet",
+        "cluster_summary": "braf_melanoma/GSE279162/cluster_summary.parquet",
+        "resistance_markers_by_phase": "braf_melanoma/GSE279162/resistance_markers_by_phase.parquet",
+        "clones": "braf_melanoma/GSE279162/clones.parquet",
+        "programs": "braf_melanoma/GSE279162/programs.parquet",
+        "origin_scorecard": "braf_melanoma/GSE279162/origin_scorecard.json",
+        "convergence": "braf_melanoma/GSE279162/convergence.parquet",
+        "convergence_scorecard": "braf_melanoma/GSE279162/convergence_scorecard.json",
+        "bulk_vs_sc": "bulk_vs_sc.json"
+      }
+    },
+    {
+      "accession": "GSE233203",
+      "system": "icb_nsclc",
+      "modalities": [
+        "scRNA-seq"
+      ],
+      "conditions": [
+        "responder NSCLC (baseline; 3 patients: 162/376/383)",
+        "non-responder NSCLC (baseline; 4 patients: 185/327/334/397)"
+      ],
+      "platform": "10x Genomics scRNA-seq (malignant pleural effusion, NSCLC adenocarcinoma; CellRanger MTX)",
+      "license": "NCBI GEO public; confirm reuse terms in originating publication",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233203",
+      "verification_status": "verified",
+      "notes": "NSCLC (EGFR-TKI-resistant) malignant pleural effusion, 7 patients, baseline pre-ABCP. Response (GSM7412612/616/617 = 162/376/383) vs Non-response (GSM7412613/614/615/618 = 185/327/334/397). Plain 10x MTX, no _filtered_ infix (mtx_infix '_'). Baseline-only R-vs-NR -> pre-existing tumor-intrinsic ICB-resistance axis; no lineage, no time course. ABCP combo -> not pure anti-PD-L1.\n",
+      "n_cells": 40144,
+      "has_derived": true,
+      "derived": {
+        "cells": "icb_nsclc/GSE233203/cells.parquet",
+        "markers": "icb_nsclc/GSE233203/markers.parquet",
+        "de_persister_vs_sensitive": "icb_nsclc/GSE233203/de_persister_vs_sensitive.parquet",
+        "gsea_persister_vs_sensitive": "icb_nsclc/GSE233203/gsea_persister_vs_sensitive.parquet",
+        "cluster_summary": "icb_nsclc/GSE233203/cluster_summary.parquet",
+        "resistance_markers_by_phase": "icb_nsclc/GSE233203/resistance_markers_by_phase.parquet",
+        "origin_scorecard": "icb_nsclc/GSE233203/origin_scorecard.json",
+        "bulk_vs_sc": "bulk_vs_sc.json"
+      },
+      "role": "exploratory"
+    }
+  ],
+  "systems_with_data": [
+    "braf_melanoma",
+    "egfr_nsclc",
+    "icb_nsclc"
+  ],
+  "programs_all": "programs_all.parquet"
+}

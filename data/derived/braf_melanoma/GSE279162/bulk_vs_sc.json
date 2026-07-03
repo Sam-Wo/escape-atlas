@@ -1,0 +1,163 @@
+{
+  "dataset": "GSE279162",
+  "system": "braf_melanoma",
+  "contrast": "resistant vs sensitive",
+  "bulk_view": {
+    "top_up": [
+      {
+        "gene": "FN1",
+        "log2fc": 2.28
+      },
+      {
+        "gene": "MALAT1",
+        "log2fc": 2.27
+      },
+      {
+        "gene": "TMSB4X",
+        "log2fc": 1.98
+      },
+      {
+        "gene": "IFI6",
+        "log2fc": 1.47
+      },
+      {
+        "gene": "IGFBP7",
+        "log2fc": 1.4
+      },
+      {
+        "gene": "TXNRD1",
+        "log2fc": 1.28
+      },
+      {
+        "gene": "B2M",
+        "log2fc": 1.23
+      },
+      {
+        "gene": "RND3",
+        "log2fc": 1.22
+      },
+      {
+        "gene": "ANXA2",
+        "log2fc": 1.21
+      },
+      {
+        "gene": "CAV1",
+        "log2fc": 1.2
+      },
+      {
+        "gene": "TXNIP",
+        "log2fc": 1.14
+      },
+      {
+        "gene": "CALD1",
+        "log2fc": 1.14
+      },
+      {
+        "gene": "MT-ND1",
+        "log2fc": 1.11
+      },
+      {
+        "gene": "ARL4C",
+        "log2fc": 1.05
+      },
+      {
+        "gene": "COL1A1",
+        "log2fc": 1.04
+      }
+    ],
+    "top_down": [
+      {
+        "gene": "PRDX1",
+        "log2fc": -2.1
+      },
+      {
+        "gene": "PMEL",
+        "log2fc": -1.81
+      },
+      {
+        "gene": "CHCHD6",
+        "log2fc": -1.56
+      },
+      {
+        "gene": "H2AFZ",
+        "log2fc": -1.46
+      },
+      {
+        "gene": "LGALS3",
+        "log2fc": -1.42
+      },
+      {
+        "gene": "AKR1A1",
+        "log2fc": -1.41
+      },
+      {
+        "gene": "MLANA",
+        "log2fc": -1.41
+      },
+      {
+        "gene": "ATOX1",
+        "log2fc": -1.4
+      },
+      {
+        "gene": "MIA",
+        "log2fc": -1.39
+      },
+      {
+        "gene": "GAPDH",
+        "log2fc": -1.36
+      },
+      {
+        "gene": "NME1",
+        "log2fc": -1.3
+      },
+      {
+        "gene": "CDKN2A",
+        "log2fc": -1.26
+      },
+      {
+        "gene": "S100A1",
+        "log2fc": -1.26
+      },
+      {
+        "gene": "TPI1",
+        "log2fc": -1.26
+      },
+      {
+        "gene": "LDHB",
+        "log2fc": -1.23
+      }
+    ],
+    "n_de_genes_abs_log2fc_gt1": 60
+  },
+  "composition": {
+    "by_phase": {
+      "resistant": {
+        "Malignant (melanocytic)": 0.586,
+        "Malignant (mesenchymal-like)": 0.414
+      },
+      "sensitive": {
+        "Malignant (melanocytic)": 0.997,
+        "Malignant (mesenchymal-like)": 0.003
+      }
+    },
+    "dominant_shift": {
+      "cell_type": "Malignant (melanocytic)",
+      "sensitive_frac": 0.997,
+      "resistant_frac": 0.586,
+      "delta": 0.411
+    },
+    "composition_shift": 0.411
+  },
+  "escape_score_by_phase": {
+    "sensitive": -0.062,
+    "resistant": 0.717
+  },
+  "single_cell_origin": {
+    "call": "pre_existing",
+    "interpretation": "escape FATE is heritable (clone R2=14% after gate control, p=0); pre-existing back-projection withheld (depth-confounded baseline); induction NOT independently testable (no real time course).  => origin: pre_existing."
+  },
+  "bulk_would_conclude": "pseudobulk resistant-vs-sensitive DE headlines UP: FN1, MALAT1, TMSB4X, IFI6, IGFBP7, TXNRD1; DOWN: PRDX1, PMEL, CHCHD6, H2AFZ, LGALS3, AKR1A1 -- a bulk analyst reads this as an ACQUIRED resistance program (signature up in resistant).",
+  "single_cell_shows": "but 41% of that is a COMPOSITION shift: 'Malignant (melanocytic)' goes 100% -> 59% of cells; and lineage calls the origin 'pre_existing', not simply acquired. Bulk cannot separate a proportion shift from every cell reprogramming, nor selection from induction.",
+  "verdict": "bulk != single-cell: composition shift + origin misread",
+  "note": "Pseudobulk here uses the same FC-only method a bulk resistance paper would; the point is that the SAME cells give a different mechanistic conclusion at single-cell + lineage resolution. See docs/outline.md (claims ledger)."
+}

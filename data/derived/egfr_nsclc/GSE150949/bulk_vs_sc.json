@@ -1,0 +1,161 @@
+{
+  "dataset": "GSE150949",
+  "system": "egfr_nsclc",
+  "contrast": "persister vs sensitive",
+  "bulk_view": {
+    "top_up": [
+      {
+        "gene": "TACSTD2",
+        "log2fc": 3.12
+      },
+      {
+        "gene": "PDLIM1",
+        "log2fc": 2.84
+      },
+      {
+        "gene": "GSTK1",
+        "log2fc": 2.64
+      },
+      {
+        "gene": "IL32",
+        "log2fc": 2.63
+      },
+      {
+        "gene": "HLA-B",
+        "log2fc": 2.56
+      },
+      {
+        "gene": "B2M",
+        "log2fc": 2.56
+      },
+      {
+        "gene": "HLA-A",
+        "log2fc": 2.53
+      },
+      {
+        "gene": "KRT7",
+        "log2fc": 2.28
+      },
+      {
+        "gene": "HLA-C",
+        "log2fc": 2.13
+      },
+      {
+        "gene": "CD24",
+        "log2fc": 2.09
+      },
+      {
+        "gene": "KRT19",
+        "log2fc": 2.09
+      },
+      {
+        "gene": "KLK5",
+        "log2fc": 2.06
+      },
+      {
+        "gene": "MALAT1",
+        "log2fc": 2.03
+      },
+      {
+        "gene": "GPRC5A",
+        "log2fc": 1.88
+      },
+      {
+        "gene": "CD9",
+        "log2fc": 1.85
+      }
+    ],
+    "top_down": [
+      {
+        "gene": "MT2A",
+        "log2fc": -2.98
+      },
+      {
+        "gene": "UBE2S",
+        "log2fc": -2.58
+      },
+      {
+        "gene": "HIST1H4C",
+        "log2fc": -2.41
+      },
+      {
+        "gene": "GAL",
+        "log2fc": -2.37
+      },
+      {
+        "gene": "HMGA1",
+        "log2fc": -2.26
+      },
+      {
+        "gene": "TUBA1B",
+        "log2fc": -1.73
+      },
+      {
+        "gene": "MT-ATP6",
+        "log2fc": -1.63
+      },
+      {
+        "gene": "PPP1R14B",
+        "log2fc": -1.59
+      },
+      {
+        "gene": "BOLA3",
+        "log2fc": -1.57
+      },
+      {
+        "gene": "H2AFZ",
+        "log2fc": -1.44
+      },
+      {
+        "gene": "PDCD5",
+        "log2fc": -1.42
+      },
+      {
+        "gene": "SLIRP",
+        "log2fc": -1.42
+      },
+      {
+        "gene": "TGM2",
+        "log2fc": -1.41
+      },
+      {
+        "gene": "ODC1",
+        "log2fc": -1.36
+      },
+      {
+        "gene": "MT-CO2",
+        "log2fc": -1.35
+      }
+    ],
+    "n_de_genes_abs_log2fc_gt1": 142
+  },
+  "composition": {
+    "by_phase": {
+      "persister": {
+        "Malignant (epithelial)": 1.0
+      },
+      "sensitive": {
+        "Malignant (epithelial)": 1.0
+      }
+    },
+    "dominant_shift": {
+      "cell_type": "Malignant (epithelial)",
+      "sensitive_frac": 1.0,
+      "resistant_frac": 1.0,
+      "delta": 0.0
+    },
+    "composition_shift": 0.0
+  },
+  "escape_score_by_phase": {
+    "sensitive": -0.773,
+    "persister": 0.365
+  },
+  "single_cell_origin": {
+    "call": "mixed (pre-existing + induced)",
+    "interpretation": "escape FATE is heritable (clone R2=31% after gate control, p=0); NO excess primed naive cells (3.9% vs 2.9% null, batch-controlled) -> program not pre-encoded; program rises along pseudotime with real time (rho=0.29) -> induced.  => origin: mixed (pre-existing + induced)."
+  },
+  "bulk_would_conclude": "pseudobulk persister-vs-sensitive DE headlines UP: TACSTD2, PDLIM1, GSTK1, IL32, HLA-B, B2M; DOWN: MT2A, UBE2S, HIST1H4C, GAL, HMGA1, TUBA1B -- a bulk analyst reads this as an ACQUIRED resistance program (signature up in persister).",
+  "single_cell_shows": "no cell-type composition shift to expose here (one malignant type), but bulk still cannot distinguish selection from induction: single-cell + lineage resolves the origin as 'mixed (pre-existing + induced)' -- bulk would default to 'acquired'.",
+  "verdict": "bulk != single-cell: selection-vs-induction collapse",
+  "note": "Pseudobulk here uses the same FC-only method a bulk resistance paper would; the point is that the SAME cells give a different mechanistic conclusion at single-cell + lineage resolution. See docs/outline.md (claims ledger)."
+}

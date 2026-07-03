@@ -1,0 +1,19 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "GSE115978"
+system: "braf_melanoma"
+therapeutic_axis: "icb"
+role: "anchor"
+pmid: "30388455"
+modalities:
+  - "scRNA-seq"
+conditions:
+  - "treatment-naive"
+  - "post-ICI (anti-PD-1 / anti-CTLA-4)"
+  - "malignant resistance program: T-cell-excluded ('cold') vs infiltrated"
+platform: "Illumina NextSeq 500 (GPL18573); SMART-seq2 scRNA-seq"
+license: "NCBI GEO public; Jerby-Arnon et al. 2018 Cell -- CHECK reuse terms"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE115978"
+verification_status: "verified"
+n_cells: 7186
+notes: "Jerby-Arnon et al. Cell 2018 (PMID 30388455). 31 melanoma tumors, ~7,186 SMART-seq2 cells (each cell deposited as a GSM -> n_cells~=7186). Cancer-cell-intrinsic resistance program predicting anti-PD-1 response. NOTE: rationale cited 'matched spatial protein' -- the GEO scRNA deposit is RNA-only; the spatial/protein companion must be located separately (do NOT assume multimodal from this accession). Mirror: Broad Single Cell Portal SCP109."

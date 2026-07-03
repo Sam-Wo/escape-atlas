@@ -1,0 +1,30 @@
+{
+  "dataset": "GSE149383",
+  "system": "egfr_nsclc",
+  "n_cells": 2275,
+  "has_lineage": false,
+  "origin_call": "induced",
+  "interpretation": "pre-existing back-projection withheld (depth-confounded baseline); program rises along pseudotime with real time (rho=0.49) -> induced.  => origin: induced.",
+  "caveats": [
+    "baseline depth is 0.42x treated-cell median; self-signature pre-existing (back-projection) test is depth-confounded and is NOT used for the origin call -- induced/clonal evidence is relied on instead"
+  ],
+  "pre_existing": {
+    "back_projection": {
+      "n_baseline": 1168,
+      "tail_fraction": 0.03424657534246575,
+      "z": 2.0,
+      "null_tail_mean": 0.0336986301369863,
+      "enrichment": 1.016260162601626,
+      "p_value": 0.5,
+      "n_null_genesets": 50
+    }
+  },
+  "induced": {
+    "pseudotime_spearman_time": 0.4919361361210972,
+    "pseudotime_spearman_score": 0.5649158599305828
+  },
+  "controls": [
+    "back-projection vs random equal-size gene sets",
+    "n/a"
+  ]
+}

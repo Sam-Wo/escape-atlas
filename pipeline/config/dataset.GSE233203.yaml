@@ -1,0 +1,94 @@
+# ESCAPE dataset config — GSE233203, NSCLC (EGFR-TKI-resistant) under ABCP immunotherapy — ICB ROW OPENER
+# Opens the IMMUNOTHERAPY treatment class (new system icb_nsclc). 7 malignant-pleural-effusion scRNA
+# samples (10x MTX), ALL at BASELINE (pre-treatment), labelled by therapeutic response to ABCP
+# (atezolizumab + bevacizumab + carboplatin/paclitaxel). Escape axis = RESPONSE vs NON-RESPONSE at
+# baseline -> a PRE-EXISTING tumor-intrinsic ICB-resistance test (no lineage, no time course, so the
+# induction axis is untestable BY DESIGN; the mechanism module runs the no-lineage back-projection arm).
+# HONEST CAVEATS: (1) ABCP is an ICB *combo* (anti-PD-L1 + anti-VEGF + chemo) -> non-response is
+# combo-resistance, not pure anti-PD-L1; (2) n=7 patients, pleural effusion (TME-light), cross-patient
+# R-vs-NR -> single-cell p-values optimistic. role = exploratory, first ICB entry.
+# TODO after first pass: check malignant vs immune composition per response group; if mixed, the
+# tumor-intrinsic contrast must be restricted to malignant cells (composition confound — see bulk_vs_sc).
+accession: "GSE233203"
+system: "icb_nsclc"
+therapeutic_axis: "immunotherapy"
+role: "exploratory"
+pure_line: false
+pmid: ""
+modalities:
+  - "scRNA-seq"
+conditions:
+  - "responder NSCLC (baseline; 3 patients: 162/376/383)"
+  - "non-responder NSCLC (baseline; 4 patients: 185/327/334/397)"
+platform: "10x Genomics scRNA-seq (malignant pleural effusion, NSCLC adenocarcinoma; CellRanger MTX)"
+license: "NCBI GEO public; confirm reuse terms in originating publication"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233203"
+verification_status: "verified"
+n_cells: null
+notes: >
+  NSCLC (EGFR-TKI-resistant) malignant pleural effusion, 7 patients, baseline pre-ABCP.
+  Response (GSM7412612/616/617 = 162/376/383) vs Non-response (GSM7412613/614/615/618 = 185/327/334/397).
+  Plain 10x MTX, no _filtered_ infix (mtx_infix '_'). Baseline-only R-vs-NR -> pre-existing
+  tumor-intrinsic ICB-resistance axis; no lineage, no time course. ABCP combo -> not pure anti-PD-L1.
+
+parse:
+  loader: "tenx_mtx"
+  gene_col: 2                     # features.tsv = [symbol, symbol, "Gene Expression"] -> col 2 = symbol
+  condition_col: "condition"
+  sample_col: "sample_name"
+  patient_id: ""
+  modality: "RNA"
+
+download:
+  tenx_base: "https://ftp.ncbi.nlm.nih.gov/geo/samples"
+  format: "mtx_triplet"
+  mtx_infix: "_"                  # files are {stem}_matrix.mtx.gz (no _filtered_)
+  samples:
+    - {stem: "GSM7412612_NCCLu_162", gsm: "GSM7412612", condition: "response",     sample_name: "NCCLu_162"}
+    - {stem: "GSM7412613_NCCLu_185", gsm: "GSM7412613", condition: "non_response", sample_name: "NCCLu_185"}
+    - {stem: "GSM7412614_NCCLu_327", gsm: "GSM7412614", condition: "non_response", sample_name: "NCCLu_327"}
+    - {stem: "GSM7412615_NCCLu_334", gsm: "GSM7412615", condition: "non_response", sample_name: "NCCLu_334"}
+    - {stem: "GSM7412616_NCCLu_376", gsm: "GSM7412616", condition: "response",     sample_name: "NCCLu_376"}
+    - {stem: "GSM7412617_NCCLu_383", gsm: "GSM7412617", condition: "response",     sample_name: "NCCLu_383"}
+    - {stem: "GSM7412618_NCCLu_397", gsm: "GSM7412618", condition: "non_response", sample_name: "NCCLu_397"}
+
+phase_map:
+  "response": "sensitive"         # ICB-responsive tumor
+  "non_response": "resistant"     # ICB-resistant tumor (resistance is pre-existing — sampled at baseline)
+
+qc:
+  min_genes_per_cell: 500
+  min_counts_per_cell: 1000
+  max_pct_mito: 20.0
+  min_cells_per_gene: 3
+
+embed:
+  n_top_genes: 2000
+  n_pcs: 30
+  n_neighbors: 15
+  leiden_resolution: 1.0
+  random_state: 0
+
+analysis:
+  de_contrast: {group: "resistant", reference: "sensitive"}
+  hallmark_gmt: "data/raw/_genesets/hallmark.gmt"
+  hallmark_url: "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020"
+  geneset_collection: "MSigDB_Hallmark_2020"
+  # tumor-intrinsic ICB-resistance markers: antigen presentation, IFN response, checkpoint, EMT
+  resistance_panel: ["B2M","HLA-A","HLA-B","HLA-C","TAP1","TAP2","NLRC5","STAT1","JAK1","JAK2",
+                     "IRF1","CD274","PDCD1LG2","IDO1","VIM","AXL"]
+
+mechanism:
+  lineage_barcode_col: "lineage_barcode"   # absent -> no-lineage arm (back-projection; induction untestable)
+  na_tokens: ["NA", "0", "", "nan", "None"]
+  signature_top_n: 50
+  baseline_phase: "sensitive"     # responder cells; back-projection asks if the NR-resistance program
+  late_timepoint: "resistant"     #   pre-exists as a subpopulation even in responders
+  clone_min_cells: 3
+  heritability_min_clone: 5
+  n_permutations: 200
+  n_null_genesets: 50
+  primed_tail_z: 2.0
+  random_state: 0
+
+dev_subsample: 0

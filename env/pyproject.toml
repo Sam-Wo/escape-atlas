@@ -1,0 +1,38 @@
+[project]
+name = "escape-pipeline"
+version = "0.0.0"
+description = "ESCAPE — offline single-cell pipeline (homelab-only). Heavy compute; emits lightweight derived artifacts to data/derived/."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  # --- core single-cell spine ---
+  "scanpy>=1.10",
+  "anndata>=0.10",
+  "leidenalg>=0.10",          # clustering
+  "igraph>=0.11",
+  # --- signatures / pathways (cross-platform) ---
+  "decoupler>=1.8",
+  # --- heavy / homelab-only (Linux + GPU): jax/torch-bound, no Windows wheels ---
+  # Marked linux-only so the SAME lock also yields an installable Windows "core" subset
+  # for local downsampled dev (Phase 1 task 4). The full stack installs on the homelab.
+  # NOTE: Milo and scCODA are used via pertpy's numpyro/jax reimplementations, deliberately
+  # avoiding the standalone `sccoda` package (TensorFlow) which would collide with torch+jax.
+  "scvi-tools>=1.1 ; sys_platform == 'linux'",   # scVI + totalVI (CITE-seq RNA+protein)
+  "harmonypy>=0.0.10 ; sys_platform == 'linux'", # lighter integration fallback (Phase 2)
+  "pertpy>=0.9 ; sys_platform == 'linux'",       # Milo + scCODA + perturbation (Phase 2/4)
+  "squidpy>=1.5 ; sys_platform == 'linux'",      # spatial (Phase 5)
+  "scikit-misc>=0.3 ; sys_platform == 'linux'",  # seurat_v3 HVG (no Windows wheel); dev uses default HVG
+  # --- io / config ---
+  "pyarrow>=16",              # parquet/arrow derived artifacts
+  "pyyaml>=6",                # pipeline/config/*.yaml
+  "pandas>=2.0",
+  "numpy>=1.26",
+]
+
+[tool.uv]
+package = false
+# The authoritative lock targets the Linux homelab, where all heavy compute runs.
+# jax/torch/scvi-tools resolve cleanly on Linux; this Windows machine is dev-only and
+# would fail to resolve jaxlib. Restricting the resolution environment keeps uv.lock
+# deterministic and installable on the homelab. See env/README.md for the rationale.
+environments = ["sys_platform == 'linux'", "sys_platform == 'win32'"]

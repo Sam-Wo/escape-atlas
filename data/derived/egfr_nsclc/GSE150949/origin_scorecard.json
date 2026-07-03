@@ -1,0 +1,51 @@
+{
+  "dataset": "GSE150949",
+  "system": "egfr_nsclc",
+  "n_cells": 56419,
+  "has_lineage": true,
+  "origin_call": "mixed (pre-existing + induced)",
+  "interpretation": "escape FATE is heritable (clone R2=31% after gate control, p=0); NO excess primed naive cells (3.9% vs 2.9% null, batch-controlled) -> program not pre-encoded; program rises along pseudotime with real time (rho=0.29) -> induced.  => origin: mixed (pre-existing + induced).",
+  "caveats": [],
+  "pre_existing": {
+    "back_projection": {
+      "n_baseline": 6778,
+      "tail_fraction": 0.0389495426379463,
+      "z": 2.0,
+      "null_tail_mean": 0.028648568899380347,
+      "enrichment": 1.3595632917911218,
+      "p_value": 0.0,
+      "n_null_genesets": 50
+    },
+    "survivor_priming": {
+      "n_baseline_survivor": 3172,
+      "n_baseline_nonsurvivor": 1915,
+      "median_survivor": -0.7919032071984333,
+      "median_nonsurvivor": -0.7597454303243887,
+      "effect_cles": 0.43542056967130804,
+      "p_value": 0.9999999999999946
+    },
+    "heritability": {
+      "r2_clone": 0.5471459493632259,
+      "p_value": 0.0,
+      "null_mean": 0.0800973643649791,
+      "n_clones": 625,
+      "n_cells": 7767,
+      "r2_clone_gate_ctrl": 0.31332971484125904,
+      "p_value_gate_ctrl": 0.0
+    }
+  },
+  "induced": {
+    "pseudotime_spearman_time": 0.28886428277001913,
+    "pseudotime_spearman_score": 0.6727175607149462,
+    "within_clone_drift": {
+      "n_shared_clones": 1340,
+      "median_drift": 1.4390893996971241,
+      "frac_up": 0.9992537313432835,
+      "p_value": 6.108169145675152e-221
+    }
+  },
+  "controls": [
+    "back-projection vs random equal-size gene sets",
+    "heritability vs label-permuted null (gate-controlled)"
+  ]
+}

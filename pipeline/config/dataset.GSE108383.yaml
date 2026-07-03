@@ -1,0 +1,78 @@
+# ESCAPE dataset config — GSE108383 (Tirosh/SAKE), BRAF-V600 MELANOMA (cross-indication)
+# A375 & 451Lu BRAF-V600E melanoma, parental (sensitive) vs BRAFi-RESISTANT, Fluidigm SMART-seq.
+# Conditions are encoded in the column names: <line>_sc_{par|br}_cell_<n>.
+# No time course / no lineage barcodes -> the mechanism module runs the no-lineage arm.
+# Biological prior (SAKE): resistant cells emerge from RARE PRE-EXISTING subpopulations
+# -> the cross-indication contrast vs EGFR's induced program.
+accession: "GSE108383"
+system: "braf_melanoma"
+therapeutic_axis: "targeted"
+role: "anchor"
+pmid: "30061114"
+modalities:
+  - "scRNA-seq"
+conditions:
+  - "BRAFi-naive parental (sensitive)"
+  - "BRAFi-resistant (451Lu & A375)"
+platform: "Fluidigm C1 SMART-seq (RSEM expected counts; GSE108383 Melanoma_fluidigm)"
+license: "NCBI GEO public; confirm reuse terms in originating publication (PMID 30061114)"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108383"
+verification_status: "verified"
+n_cells: null
+notes: "PMID 30061114 (SAKE). 326 Fluidigm cells: 451Lu par 83 / br 113, A375 par 78 / br 52 (decoded from column names). Cell line is a batch covariate. Values are RSEM expected counts (fractional, library-size varies) -> count-like; QC keys on detected genes, not the inflated totals."
+
+parse:
+  loader: "colname_conditions"
+  matrix_sep: "\t"
+  matrix_orientation: "genes_x_cells"
+  colname_regex: "^(?P<sample>451Lu|A375)_sc_(?P<state>par|br)_cell"
+  condition_col: "state"            # par | br
+  sample_col: "sample"              # cell line (451Lu | A375) -- batch covariate
+  patient_id: ""                    # cell lines, no patient donor
+  modality: "RNA"
+
+download:
+  files:
+    - {name: "GSE108383_Melanoma_fluidigm.txt.gz", url: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE108nnn/GSE108383/suppl/GSE108383_Melanoma_fluidigm.txt.gz"}
+
+# state -> escape phase (targeted axis: sensitive | persister | resistant).
+phase_map:
+  "par": "sensitive"                # parental / BRAFi-naive
+  "br": "resistant"                 # BRAFi-resistant
+
+qc:
+  min_genes_per_cell: 1000          # SMART-seq full-length detects many genes
+  min_counts_per_cell: 50000        # permissive vs the inflated RSEM scale (drops failed cells only)
+  max_pct_mito: 40.0
+  min_cells_per_gene: 2
+
+embed:
+  n_top_genes: 2000
+  n_pcs: 30
+  n_neighbors: 15
+  leiden_resolution: 0.5            # only ~326 cells / 2 lines x 2 states
+  random_state: 0
+
+analysis:
+  de_contrast: {group: "resistant", reference: "sensitive"}
+  hallmark_gmt: "data/raw/_genesets/hallmark.gmt"
+  hallmark_url: "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020"
+  geneset_collection: "MSigDB_Hallmark_2020"
+  # MITF-low / AXL-high dedifferentiation + neural-crest stem-like BRAFi-resistance axis
+  resistance_panel: ["MITF","AXL","NGFR","SOX10","PMEL","MLANA","TYR","DCT","EGFR","PDGFRB",
+                     "WNT5A","ZEB1","JUN","FOSL1","NT5E","SERPINE2","FN1","TGFBI"]
+
+mechanism:
+  lineage_barcode_col: "lineage_barcode"   # absent -> no-lineage arm
+  na_tokens: ["NA", "0", "", "nan", "None"]
+  signature_top_n: 50
+  baseline_phase: "sensitive"              # parental cells = the back-projection substrate
+  late_timepoint: "resistant"
+  clone_min_cells: 3
+  heritability_min_clone: 5
+  n_permutations: 200
+  n_null_genesets: 50
+  primed_tail_z: 2.0
+  random_state: 0
+
+dev_subsample: 0

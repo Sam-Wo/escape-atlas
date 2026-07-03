@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ESCAPE — escape-state atlas (multimodal, precomputed)</title>
+<script src="https://unpkg.com/deck.gl@9/dist.min.js"></script>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #0e1116; color: #e6e6e6;
+               font: 12.5px/1.45 ui-sans-serif, system-ui, sans-serif; }
+  #deck { position: fixed; inset: 0; }
+  .panel { position: fixed; z-index: 10; background: rgba(18,22,29,.94); border: 1px solid #2a3340;
+           border-radius: 9px; padding: 12px 14px; backdrop-filter: blur(5px); }
+  #left { top: 12px; left: 12px; width: 256px; }
+  #right { top: 12px; right: 12px; width: 336px; max-height: calc(100vh - 24px); overflow: auto; }
+  h1 { font-size: 14px; margin: 0 0 2px; } h2 { font-size: 12px; margin: 14px 0 5px; color: #cfe3ff;
+       text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid #233; padding-bottom: 3px; }
+  .sub { color: #93a1b0; font-size: 11px; margin-bottom: 8px; }
+  label { display: block; font-size: 11px; color: #93a1b0; margin: 8px 0 3px; }
+  select { width: 100%; background: #0e1116; color: #e6e6e6; border: 1px solid #2a3340; border-radius: 5px; padding: 5px; }
+  #legend { margin-top: 10px; max-height: 30vh; overflow: auto; }
+  .row { display: flex; align-items: center; gap: 7px; margin: 3px 0; }
+  .sw { width: 11px; height: 11px; border-radius: 2px; flex: 0 0 auto; }
+  #status { margin-top: 8px; font-size: 11px; color: #93a1b0; } .err { color: #ff8a80; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  th, td { text-align: left; padding: 2px 4px; border-bottom: 1px solid #1c242e; vertical-align: top; }
+  th { color: #7d8b99; font-weight: 600; } td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .mk { color: #b8c7d6; font-size: 10px; }
+  .bar { height: 12px; border-radius: 2px; }
+  .up { color: #ffb27a; } .down { color: #7ab8ff; }
+  .pe { color: #7ab8ff; } .ind { color: #ffb27a; }
+  .gene { display: inline-block; min-width: 64px; font-weight: 600; }
+  .callout { font-size: 13px; margin-bottom: 6px; }
+  #tip { position: fixed; z-index: 20; pointer-events: none; background: #0e1116ee; border: 1px solid #2a3340;
+         border-radius: 5px; padding: 6px 8px; font-size: 11px; display: none; max-width: 230px; }
+  .note { color: #7d8b99; font-size: 10.5px; margin-top: 6px; }
+  .cav { color: #c9a227; font-size: 10.5px; margin-top: 5px; }
+  .grad { height: 10px; border-radius: 3px; margin-top: 4px;
+          background: linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725); }
+  .div { margin: 3px 0; padding: 4px 6px; border-radius: 5px; border: 1px solid #233; }
+  .div.cur { border-color: #c9a227; background: #1c1c10; }
+  .pill { font-weight: 700; }
+  .o-mixed { color:#ffd479 } .o-induced { color:#ffb27a } .o-pre { color:#7ab8ff } .o-unres { color:#9aa7b3 }
+</style>
+</head>
+<body>
+<div id="deck"></div>
+
+<div id="left" class="panel">
+  <h1>ESCAPE</h1>
+  <div class="sub" id="subtitle">loading…</div>
+  <label for="dataset">dataset</label>
+  <select id="dataset"></select>
+  <label for="colorby">color cells by</label>
+  <select id="colorby">
+    <optgroup label="categorical">
+      <option value="cluster">cluster</option>
+      <option value="phase_label">escape phase</option>
+      <option value="cc_phase">cell-cycle phase (G1/S/G2M)</option>
+      <option value="sample_id">sample / cell-line</option>
+      <option value="condition">condition</option>
+    </optgroup>
+    <optgroup label="continuous">
+      <option value="persister_score">escape signature score</option>
+      <option value="dpt_pseudotime">pseudotime (induced axis)</option>
+      <option value="clone_fitness">clone fitness (late:early)</option>
+      <option value="S_score">S-phase score</option>
+      <option value="G2M_score">G2M score</option>
+    </optgroup>
+  </select>
+  <div id="legend"></div>
+  <div id="status">initialising…</div>
+</div>
+
+<div id="right" class="panel">
+  <div class="callout" style="font-size:12px;margin-bottom:4px"><b>ESCAPE</b> decomposes therapy resistance by
+    <b>origin</b> — <span class="pe">pre-existing</span> selection vs <span class="ind">induced</span> plasticity —
+    computed per dataset with the controls to defend each call.</div>
+  <div class="note" style="margin-top:2px">Precomputed &amp; static: every value below is read from committed
+    parquet/JSON — no server, no live compute.</div>
+  <h2>cross-indication divergence</h2>
+  <div id="divergence"></div>
+  <div class="note">Same pipeline, same vocabulary, run per dataset. Whether escape is <b>pre-existing</b>,
+    <b>induced</b>, or a <b>mixture</b> diverges by indication and by what the data design can resolve.</div>
+  <h2>escape mechanism — pre-existing vs induced</h2>
+  <div id="mechanism"><span class="note">no mechanism layer for this dataset</span></div>
+  <h2>why single-cell + lineage <span style="color:#7d8b99;font-weight:400">(what bulk RNA-seq would miss)</span></h2>
+  <div id="bulkvssc"><span class="note">not computed for this dataset</span></div>
+  <h2>cross-drug-class convergence <span style="color:#7d8b99;font-weight:400">(barcoded: targeted vs chemo)</span></h2>
+  <div id="convergence"><span class="note">no cross-class layer for this dataset</span></div>
+  <h2>cluster identities</h2>
+  <div id="clusters"></div>
+  <h2 id="de-h">escape vs sensitive — DE</h2>
+  <div id="de"></div>
+  <h2>pathway enrichment (GSEA · Hallmark)</h2>
+  <div id="gsea"></div>
+  <h2>resistance program <span style="color:#7d8b99;font-weight:400">(expression, not mutations)</span></h2>
+  <div id="resist"></div>
+  <div class="note" id="caveat"></div>
+</div>
+<div id="tip"></div>
+
+<script type="module">
+import { parquetReadObjects } from 'https://cdn.jsdelivr.net/npm/hyparquet@1/+esm';
+import { compressors }        from 'https://cdn.jsdelivr.net/npm/hyparquet-compressors@1/+esm';
+
+const { DeckGL, OrthographicView, ScatterplotLayer } = deck;
+const $ = id => document.getElementById(id);
+const setStatus = (m, err=false) => { $('status').innerHTML = m; $('status').className = err ? 'err' : ''; };
+const pct = x => (x==null||!Number.isFinite(+x)) ? '—' : Math.round(+x*100)+'%';
+const num = x => (x==null||!Number.isFinite(+x)) ? '—' : (+x).toFixed(2);
+const fmtP = p => (p==null?'':(p<1e-4?'<1e-4':(+p).toFixed(3)));
+
+const PALETTE = [[78,121,167],[242,142,43],[225,87,89],[118,183,178],[89,161,79],[237,201,72],
+  [176,122,161],[255,157,167],[156,117,95],[186,176,172],[100,181,205],[255,128,90],[148,103,189],
+  [140,162,82],[214,97,107],[120,120,200],[200,120,160],[90,200,160]];
+const PHASE_COLORS = { sensitive:[78,121,167], persister:[242,142,43], resistant:[225,87,89], unknown:[120,120,120] };
+const CC_COLORS = { G1:[120,120,128], S:[89,161,79], G2M:[225,87,89] };
+const VIRIDIS = [[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
+const CONTINUOUS = new Set(['S_score','G2M_score','persister_score','dpt_pseudotime','clone_fitness']);
+const ORIGIN_CLS = o => o?.startsWith('mixed')?'o-mixed':o==='induced'?'o-induced':o==='pre_existing'?'o-pre':'o-unres';
+
+const lerp = (a,b,t) => a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+function ramp(t){ if(!Number.isFinite(t)) return [70,70,78]; t=Math.max(0,Math.min(1,t));
+  const s=t*(VIRIDIS.length-1), i=Math.floor(s); return i>=VIRIDIS.length-1?VIRIDIS[VIRIDIS.length-1]:lerp(VIRIDIS[i],VIRIDIS[i+1],s-i); }
+
+async function loadParquet(url){
+  const ab = await (await fetch(url)).arrayBuffer();
+  const file = { byteLength: ab.byteLength, slice:(s,e)=>ab.slice(s, e ?? ab.byteLength) };
+  return parquetReadObjects({ file, compressors });
+}
+
+function catScale(field, rows){
+  const cats = [...new Set(rows.map(r=>String(r[field])))]
+    .sort((a,b)=>(Number.isNaN(+a)||Number.isNaN(+b))?a.localeCompare(b):(+a-+b));
+  const map = {};
+  cats.forEach((c,i)=> map[c] = field==='phase_label'?(PHASE_COLORS[c]||PHASE_COLORS.unknown)
+                              : field==='cc_phase'?(CC_COLORS[c]||[120,120,120])
+                              : PALETTE[i%PALETTE.length]);
+  return { cats, map };
+}
+
+let rows, clusterScale, treatedLabel;
+function legendCategorical(field){
+  const sc = catScale(field, rows);
+  const counts = {}; rows.forEach(r=>{const k=String(r[field]); counts[k]=(counts[k]||0)+1;});
+  $('legend').innerHTML = `<label>${field} — ${sc.cats.length} groups</label>` + sc.cats.map(c=>{
+    const [r,g,b]=sc.map[c];
+    return `<div class="row"><span class="sw" style="background:rgb(${r},${g},${b})"></span>`+
+           `<span>${c} <span style="color:#7d8b99">(${counts[c]||0})</span></span></div>`;}).join('');
+  return d => sc.map[String(d[field])] || [150,150,150];
+}
+function legendContinuous(field){
+  const vals = rows.map(r=>+r[field]).filter(Number.isFinite); const lo=Math.min(...vals), hi=Math.max(...vals);
+  $('legend').innerHTML = `<label>${field}</label><div class="grad"></div>`+
+    `<div class="row" style="justify-content:space-between"><span>${lo.toFixed(2)}</span><span>${hi.toFixed(2)}</span></div>`+
+    `<div class="note">grey = not applicable (e.g. unbarcoded / no pseudotime)</div>`;
+  return d => ramp(((+d[field])-lo)/(hi-lo||1));
+}
+
+function renderDivergence(programs, curAcc){
+  const order = {'mixed':0,'induced':1,'pre_existing':2,'unresolved':3};
+  const p = [...programs].sort((a,b)=>(order[a.origin?.split(' ')[0]]??9)-(order[b.origin?.split(' ')[0]]??9));
+  $('divergence').innerHTML = p.map(r=>{
+    const cur = r.dataset_id===curAcc;
+    return `<div class="div${cur?' cur':''}"><span class="pill ${ORIGIN_CLS(r.origin)}">${r.origin}</span> `+
+      `<span style="color:#7d8b99">· ${r.system.replace('_',' ')} · ${r.dataset_id}</span>`+
+      `<div style="color:#8b97a4;font-size:10px">${r.origin_confidence}</div></div>`; }).join('');
+}
+
+function renderClusters(summary){
+  const head = `<table><tr><th>cl</th><th class="num">n</th><th class="num">%trt</th><th class="num">%cyc</th><th>top markers</th></tr>`;
+  const body = summary.map(s=>{ const [r,g,b]=clusterScale.map[String(s.cluster)]||[150,150,150];
+    const trt = 100*(1-(s.pct_sensitive??0));
+    return `<tr><td><span class="sw" style="display:inline-block;background:rgb(${r},${g},${b})"></span> ${s.cluster}</td>`+
+      `<td class="num">${s.n_cells}</td><td class="num">${trt.toFixed(0)}</td>`+
+      `<td class="num">${(s.pct_cycling*100).toFixed(0)}</td><td class="mk">${s.top_markers}</td></tr>`;}).join('');
+  $('clusters').innerHTML = head+body+`</table>`;
+}
+function renderDE(de){
+  $('de-h').textContent = `${treatedLabel} vs sensitive — DE`;
+  const up = [...de].sort((a,b)=>b.score-a.score).slice(0,12), dn = [...de].sort((a,b)=>a.score-b.score).slice(0,12);
+  const col = (arr,cls)=> arr.map(d=>`<div><span class="gene ${cls}">${d.gene}</span> <span style="color:#7d8b99">log2FC ${d.log2fc.toFixed(1)}</span></div>`).join('');
+  $('de').innerHTML = `<div style="display:flex;gap:10px"><div style="flex:1">`+
+    `<div class="up" style="font-weight:600;margin-bottom:3px">▲ up in ${treatedLabel}</div>${col(up,'up')}</div>`+
+    `<div style="flex:1"><div class="down" style="font-weight:600;margin-bottom:3px">▼ sensitive-high</div>${col(dn,'down')}</div></div>`;
+}
+function renderGSEA(g){
+  const sig=g.filter(p=>p.padj<0.05), up=sig.filter(p=>p.nes>0).sort((a,b)=>b.nes-a.nes).slice(0,8),
+        dn=sig.filter(p=>p.nes<0).sort((a,b)=>a.nes-b.nes).slice(0,6), maxAbs=Math.max(...sig.map(p=>Math.abs(p.nes)),1);
+  const bar=(p,c)=>`<div style="margin:3px 0"><div style="font-size:10.5px">${p.pathway} <span style="color:#7d8b99">NES ${p.nes.toFixed(2)}</span></div>`+
+      `<div class="bar" style="width:${Math.abs(p.nes)/maxAbs*100}%;background:${c}"></div></div>`;
+  $('gsea').innerHTML = (up.length||dn.length) ? up.map(p=>bar(p,'#e07b39')).join('')+`<div style="height:6px"></div>`+dn.map(p=>bar(p,'#3b7bd0')).join('')
+                                              : '<span class="note">no pathway passed FDR<0.05</span>';
+}
+function renderResist(res){
+  const treatedKey = Object.keys(res[0]||{}).find(k=>k.startsWith('mean_')&&k!=='mean_sensitive') || 'mean_persister';
+  const r=[...res].sort((a,b)=>b.delta-a.delta);
+  $('resist').innerHTML = `<table><tr><th>gene</th><th class="num">sens</th><th class="num">${treatedLabel.slice(0,4)}</th><th class="num">Δ</th></tr>`+
+    r.map(d=>{const c=d.delta>0?'#ffb27a':(d.delta<0?'#7ab8ff':'#aaa');
+      return `<tr><td>${d.gene}</td><td class="num">${d.mean_sensitive.toFixed(2)}</td><td class="num">${(d[treatedKey]??0).toFixed(2)}</td>`+
+        `<td class="num" style="color:${c}">${d.delta>0?'+':''}${d.delta.toFixed(2)}</td></tr>`;}).join('')+`</table>`;
+}
+
+function renderMechanism(s){
+  if(!s){ $('mechanism').innerHTML='<span class="note">no mechanism layer for this dataset</span>'; return; }
+  const pe=s.pre_existing||{}, ind=s.induced||{}, bpAll=pe.back_projection||{};
+  const bp=bpAll.batch_controlled||bpAll, sp=pe.survivor_priming, h=pe.heritability, d=ind.within_clone_drift;
+  const rt=ind.pseudotime_spearman_time;
+  const tr=[];
+  if(h) tr.push(['pe','pre-existing · heritability (clone)',
+      `clone explains ${pct(h.r2_clone_gate_ctrl??h.r2_clone)} of late variance${h.r2_clone_gate_ctrl!=null?' (gate-ctrl)':''}`, h.p_value_gate_ctrl??h.p_value]);
+  if(sp) tr.push(['pe','pre-existing · survivor-priming',
+      `day-0 survivors vs not (CLES ${num(sp.effect_cles)})`, sp.p_value]);
+  if(bp.tail_fraction!=null) tr.push(['pe','pre-existing · back-projection',
+      `${pct(bp.tail_fraction)} primed naive tail vs ${pct(bpAll.null_tail_mean)} null (${num(bp.enrichment)}×)${bpAll.batch_controlled?' · batch-ctrl':''}`, bp.p_value]);
+  if(rt!=null) tr.push(['ind','induced · pseudotime ↔ real time', `Spearman ρ ${num(rt)}`, null]);
+  else tr.push(['ind','induced · pseudotime ↔ time', 'not testable (no time course)', null]);
+  if(d) tr.push(['ind','induced · within-clone drift', `${pct(d.frac_up)} of shared clones rise (Δ ${num(d.median_drift)})`, d.p_value]);
+
+  const trows = tr.map(([cls,name,readout,p])=>
+    `<tr><td class="${cls}">${name}</td><td>${readout}</td><td class="num">${fmtP(p)}</td></tr>`).join('');
+  const cav = (s.caveats||[]).map(c=>`<div class="cav">⚠ ${c}</div>`).join('');
+  $('mechanism').innerHTML =
+    `<div class="callout">origin: <b class="${ORIGIN_CLS(s.origin_call)}">${s.origin_call}</b> `+
+    `<span style="color:#7d8b99">· ${(+s.n_cells).toLocaleString()} cells · ${s.has_lineage?'lineage-traced':'no lineage'}</span></div>`+
+    `<table><tr><th>test</th><th>readout</th><th class="num">p</th></tr>${trows}</table>`+
+    (s.interpretation?`<div class="note">${s.interpretation}</div>`:'')+cav;
+}
+
+function renderBulkVsSc(b){
+  const el=$('bulkvssc');
+  if(!b){ el.innerHTML='<span class="note">not computed for this dataset</span>'; return; }
+  const c=b.composition||{}, sh=c.dominant_shift;
+  const up=(b.bulk_view?.top_up||[]).slice(0,6).map(x=>x.gene).join(', ');
+  const dn=(b.bulk_view?.top_down||[]).slice(0,6).map(x=>x.gene).join(', ');
+  el.innerHTML=`<div class="callout">${b.contrast}: <b class="ind">${b.verdict}</b></div>`+
+    `<table><tr><th>bulk method (pseudobulk FC)</th><th>single-cell + lineage resolves</th></tr>`+
+    `<tr><td>▲ <b>${up}</b><br>▼ ${dn}`+
+      (b.bulk_view?`<br><span style="color:#7d8b99">${b.bulk_view.n_de_genes_abs_log2fc_gt1} genes |log2FC|>1 → reads as "acquired"</span>`:'')+`</td>`+
+    `<td>origin: <b class="${ORIGIN_CLS(b.single_cell_origin?.call)}">${b.single_cell_origin?.call||'—'}</b>`+
+      (sh&&c.composition_shift>0.05?`<br><b>${pct(c.composition_shift)}</b> of the signal is composition:<br>${sh.cell_type} ${pct(sh.sensitive_frac)} → ${pct(sh.resistant_frac)}`
+        :`<br>one malignant type — no composition to expose;<br>bulk still can't tell selection from induction`)+
+      `</td></tr></table>`+
+    (b.single_cell_shows?`<div class="note">${b.single_cell_shows}</div>`:'');
+}
+
+function renderConvergence(sc, pairs){
+  const el=$('convergence');
+  if(!sc){ el.innerHTML='<span class="note">no cross-class layer for this dataset</span>'; return; }
+  const x=sc.cross_class||{}, w=sc.within_class||{}, classes=Object.keys(sc.drug_classes||{}).join(' vs ');
+  let html=`<div class="callout">${classes}: <b class="${sc.reservoir_shared&&sc.state_shared?'pe':'ind'}">${sc.verdict}</b></div>`+
+    `<table><tr><th>metric (naive→drug)</th><th class="num">cross-class</th><th class="num">within</th></tr>`+
+    `<tr><td class="pe">shared pre-existing reservoir (overlap ×)</td><td class="num">${num(x.overlap_ratio_mean)}×</td><td class="num">—</td></tr>`+
+    `<tr><td class="pe">per-clone fate ρ (seen in both arms)</td><td class="num">${num(x.clonefate_rho_mean)}</td><td class="num">—</td></tr>`+
+    `<tr><td class="ind">shared resistant-state ρ</td><td class="num">${num(x.state_fc_rho_mean)}</td><td class="num">${num(w.state_fc_rho_mean)}</td></tr></table>`;
+  if(pairs&&pairs.length){
+    html+=`<div class="note" style="margin-top:6px">by drug pair — reservoir ×, clone-fate ρ, state ρ:</div>`+
+      `<table><tr><th>pair</th><th>type</th><th class="num">res×</th><th class="num">clone ρ</th><th class="num">state ρ</th></tr>`+
+      [...pairs].sort((a,b)=>(a.pair_type>b.pair_type?-1:1)).map(p=>{const cr=p.pair_type==='cross_class';
+        return `<tr><td>${p.arm_a.slice(0,4)}–${p.arm_b.slice(0,4)}</td>`+
+          `<td style="color:${cr?'#e0a060':'#7d8b99'}">${cr?'cross':'within'}</td>`+
+          `<td class="num">${num(p.reservoir_overlap_ratio)}</td><td class="num">${num(p.clonefate_rho)}</td>`+
+          `<td class="num">${num(p.state_fc_rho)}</td></tr>`;}).join('')+`</table>`;
+  }
+  html+=(sc.interpretation?`<div class="note">${sc.interpretation}</div>`:'')+
+    (sc.caveats||[]).map(c=>`<div class="cav">⚠ ${c}</div>`).join('');
+  el.innerHTML=html;
+}
+
+let deckgl, field;
+function fitView(){
+  const xs=rows.map(r=>r.emb_x), ys=rows.map(r=>r.emb_y);
+  const cx=(Math.min(...xs)+Math.max(...xs))/2, cy=(Math.min(...ys)+Math.max(...ys))/2;
+  const ext=Math.max(Math.max(...xs)-Math.min(...xs), Math.max(...ys)-Math.min(...ys))||1;
+  const zoom=Math.log2(Math.min(innerWidth,innerHeight)/(1.15*ext));
+  deckgl.setProps({ initialViewState:{target:[cx,cy,0],zoom} });
+}
+function refresh(){
+  const getColor = CONTINUOUS.has(field) ? legendContinuous(field) : legendCategorical(field);
+  const tip=$('tip');
+  deckgl.setProps({ layers:[ new ScatterplotLayer({ id:'cells-'+field, data:rows,
+      getPosition:d=>[d.emb_x,d.emb_y], getFillColor:getColor, getRadius:2, radiusUnits:'pixels',
+      radiusMinPixels:1.0, opacity:0.85, pickable:true, updateTriggers:{getFillColor:field} }) ],
+    onHover: info => { if(!info.object){tip.style.display='none';return;} const o=info.object;
+      tip.style.display='block'; tip.style.left=(info.x+12)+'px'; tip.style.top=(info.y+12)+'px';
+      tip.innerHTML=`cluster <b>${o.cluster}</b><br>phase <b>${o.phase_label}</b><br>cell-cycle <b>${o.cc_phase}</b>`+
+        (o.persister_score!=null&&Number.isFinite(+o.persister_score)?`<br>escape-score <b>${(+o.persister_score).toFixed(2)}</b>`:'')+
+        `<br><span style="color:#7d8b99">${o.sample_id}${o.clone_id&&o.clone_id!=='NA'?' · clone '+o.clone_id:''}</span>`; } });
+}
+
+const base = `../data/derived/`;
+async function loadDataset(ds){
+  setStatus(`loading ${ds.accession}…`);
+  const url = key => base + ds.derived[key];
+  rows = await loadParquet(url('cells'));
+  const [summary, de, gsea, resist] = await Promise.all([
+    loadParquet(url('cluster_summary')), loadParquet(url('de_persister_vs_sensitive')),
+    loadParquet(url('gsea_persister_vs_sensitive')), loadParquet(url('resistance_markers_by_phase'))]);
+  let scorecard = null;
+  if (ds.derived.origin_scorecard) { try { scorecard = await (await fetch(base+ds.derived.origin_scorecard)).json(); } catch(e){} }
+  let convSc = null, convPairs = null;
+  if (ds.derived.convergence_scorecard) { try { convSc = await (await fetch(base+ds.derived.convergence_scorecard)).json(); } catch(e){} }
+  if (ds.derived.convergence) { try { convPairs = await loadParquet(url('convergence')); } catch(e){} }
+  let bvs = null;
+  if (ds.derived.bulk_vs_sc) { try { bvs = await (await fetch(base+ds.derived.bulk_vs_sc)).json(); } catch(e){} }
+
+  clusterScale = catScale('cluster', rows);
+  treatedLabel = [...new Set(rows.map(r=>r.phase_label))].find(p=>p!=='sensitive'&&p!=='unknown') || 'treated';
+  $('subtitle').textContent = `${ds.system.replace('_',' ')} · ${ds.accession} · ${rows.length.toLocaleString()} cells · ${clusterScale.cats.length} clusters`;
+  renderMechanism(scorecard); renderBulkVsSc(bvs); renderConvergence(convSc, convPairs);
+  renderClusters(summary); renderDE(de); renderGSEA(gsea); renderResist(resist);
+  $('caveat').innerHTML = 'Somatic mutations (e.g. T790M/C797S, MET-amp, BRAF) are <b>not callable</b> from a processed '+
+    'scRNA count matrix. Origin is decomposed into <b>pre-existing</b> (heritable / a primed naive subpopulation) vs '+
+    '<b>induced</b> (acquired along treatment time). Clone- and permutation-controlled tests are the defensible ones; '+
+    'single-cell p-values are optimistic.';
+  fitView(); field=$('colorby').value; refresh();
+  setStatus(`✓ ${rows.length.toLocaleString()} cells from committed parquet — no live compute`);
+}
+
+async function main(){
+  setStatus('reading manifest…');
+  const manifest = await (await fetch(base+'manifest.json')).json();
+  const datasets = (manifest.datasets||[]).filter(d=>d.has_derived && d.derived?.cells);
+  let programs = [];
+  if (manifest.programs_all) { try { programs = await loadParquet(base+manifest.programs_all); } catch(e){} }
+  const originOf = Object.fromEntries(programs.map(p=>[p.dataset_id, p.origin]));
+
+  // dataset picker, grouped by system
+  const bySys = {};
+  datasets.forEach(d=>{ (bySys[d.system]=bySys[d.system]||[]).push(d); });
+  $('dataset').innerHTML = Object.entries(bySys).map(([sys,ds])=>
+    `<optgroup label="${sys.replace('_',' ')}">`+ds.map(d=>
+      `<option value="${d.accession}">${d.accession}${originOf[d.accession]?' — '+originOf[d.accession].split(' ')[0]:''}</option>`).join('')+`</optgroup>`).join('');
+
+  deckgl = new DeckGL({ container:'deck', views:new OrthographicView({id:'o'}),
+    initialViewState:{target:[0,0,0],zoom:5}, controller:true, layers:[] });
+  $('colorby').addEventListener('change', e=>{ field=e.target.value; refresh(); });
+  $('dataset').addEventListener('change', e=>{
+    const d = datasets.find(x=>x.accession===e.target.value);
+    renderDivergence(programs, d.accession); loadDataset(d).catch(err=>setStatus('error: '+err.message,true));
+  });
+
+  const first = datasets[0];
+  renderDivergence(programs, first.accession);
+  await loadDataset(first);
+}
+main().catch(err=>{ console.error(err); setStatus('error: '+err.message+' (see console)', true); });
+</script>
+</body>
+</html>

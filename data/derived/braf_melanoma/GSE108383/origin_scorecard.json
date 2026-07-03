@@ -1,0 +1,60 @@
+{
+  "dataset": "GSE108383",
+  "system": "braf_melanoma",
+  "n_cells": 327,
+  "has_lineage": false,
+  "origin_call": "unresolved",
+  "interpretation": "pre-existing back-projection withheld (depth-confounded baseline); induction NOT assessable (no time course / lineage; only endpoint states).  => origin: unresolved.",
+  "caveats": [
+    "baseline depth is 1.73x treated-cell median; self-signature pre-existing (back-projection) test is depth-confounded and is NOT used for the origin call -- induced/clonal evidence is relied on instead",
+    "endpoint-only design (treated cells are a separate stable population, no time course / lineage) -> INDUCTION is not testable; origin cannot be fully decomposed",
+    "baseline spans multiple samples (cell lines); pre-existing test is reported batch-controlled (strongest within-sample result)"
+  ],
+  "pre_existing": {
+    "back_projection": {
+      "n_baseline": 162,
+      "tail_fraction": 0.006172839506172839,
+      "z": 2.0,
+      "null_tail_mean": 0.02604938271604938,
+      "enrichment": 0.2369668246445498,
+      "p_value": 0.98,
+      "n_null_genesets": 50,
+      "per_sample": [
+        {
+          "n_baseline": 84,
+          "tail_fraction": 0.0,
+          "z": 2.0,
+          "null_tail_mean": 0.031190476190476185,
+          "enrichment": 0.0,
+          "p_value": 1.0,
+          "n_null_genesets": 50,
+          "sample": "451Lu"
+        },
+        {
+          "n_baseline": 78,
+          "tail_fraction": 0.01282051282051282,
+          "z": 2.0,
+          "null_tail_mean": 0.025897435897435893,
+          "enrichment": 0.4950495049504951,
+          "p_value": 0.96,
+          "n_null_genesets": 50,
+          "sample": "A375"
+        }
+      ],
+      "batch_controlled": {
+        "sample": "A375",
+        "enrichment": 0.4950495049504951,
+        "tail_fraction": 0.01282051282051282,
+        "p_value": 0.96
+      }
+    }
+  },
+  "induced": {
+    "pseudotime_spearman_time": null,
+    "pseudotime_spearman_score": -0.1277464249286496
+  },
+  "controls": [
+    "back-projection vs random equal-size gene sets",
+    "n/a"
+  ]
+}

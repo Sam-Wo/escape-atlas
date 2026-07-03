@@ -1,0 +1,29 @@
+{
+  "origin_call": "pre_existing (EXPLORATORY, composition-controlled)",
+  "interpretation": "Non-responder malignant cells carry a PRE-EXISTING tumor-intrinsic immune-evasion + EMT program at baseline: MHC-II antigen presentation down (CD74/HLA-DR), IFN response down (IRF1 p=0.02, JAK2 p=0.00), EMT up (VIM/AXL). The naive whole-sample call was a fibroblast-vs-immune COMPOSITION artifact and is retracted.",
+  "dataset": "GSE233203",
+  "system": "icb_nsclc",
+  "status": "EXPLORATORY \u2014 excluded from programs_all divergence view",
+  "naive_call_RETRACTED": "whole-sample 'pre_existing' is COMPOSITION-CONFOUNDED: escape signature scores Fibroblast 0.63 > Malignant 0.43 > Immune -0.45; non-responders are 48% fibroblast/3% immune vs responders 19%/46%, so the whole-sample R-vs-NR signal is a stromal/immune composition swing, not tumor-intrinsic.",
+  "malignant_pseudobulk": {
+    "design": "3 responder vs 4 non-responder patients; malignant epithelial cells only; per-patient pseudobulk (avoids single-cell pseudoreplication)",
+    "up_in_nonresponder": [
+      "VIM (+0.73)",
+      "AXL (+0.18)",
+      "EMT/mesenchymal: COL3A1,SPARC,TAGLN,CALD1,TPM1"
+    ],
+    "down_in_nonresponder": [
+      "MHC-II antigen presentation: CD74,HLA-DRA,HLA-DRB1,HLA-DQA1,HLA-DPA1",
+      "IFN response: IRF1 (-0.41,p=0.02), JAK2 (p=0.00)",
+      "lung differentiation: SFTPB,NAPSA,SFTPA1/2"
+    ],
+    "interpretation": "non-responder malignant cells carry a PRE-EXISTING tumor-intrinsic immune-evasion + EMT program at baseline (reduced antigen presentation + IFN response, increased EMT) \u2014 a coherent ICB-resistance phenotype."
+  },
+  "caveats": [
+    "n=3 vs 4 patients -> low power, uncorrected p only; EXPLORATORY not a solid claim",
+    "ABCP is an ICB combo (anti-PD-L1 + anti-VEGF + chemo) -> combo-resistance, not pure anti-PD-L1",
+    "basic annotation (no CNV): some mesenchymal malignant cells may be labeled fibroblast; EMT signal partly annotation-sensitive (MHC-II/IFN signal is robust)",
+    "each patient is one response class -> fully cross-patient, no within-sample contrast",
+    "needs a patient-tumor analysis MODE (malignant restriction + pseudobulk) to be served as a real origin call"
+  ]
+}

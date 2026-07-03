@@ -1,0 +1,19 @@
+# ESCAPE dataset config (Phase 0 template)
+# System-specific knobs live here, not in code.
+accession: "GSE123813"
+system: "reference"
+therapeutic_axis: "icb"
+role: "reference"
+pmid: "31359002"
+modalities:
+  - "scRNA-seq"
+  - "scTCR-seq"
+conditions:
+  - "pre-anti-PD-1"
+  - "post-anti-PD-1"
+platform: "Illumina MiSeq/NextSeq500/HiSeq4000 (GPL15520;18573;20301); paired 10x scRNA + scTCR"
+license: "NCBI GEO public; Yost et al. 2019 Nat Med"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE123813"
+verification_status: "verified"
+n_cells: null
+notes: "REFERENCE (non-anchor): basal/squamous cell carcinoma (SKIN) -- NOT melanoma or NSCLC, belongs to neither anchor system. Facts verified: paired scRNA+scTCR, BCC pre/post anti-PD-1, clonal replacement of exhausted CD8 T cells (Yost et al. Nat Med 2019, PMID 31359002). USE: external scTCR clonal-dynamics concordance reference only. Human decision needed on inclusion."

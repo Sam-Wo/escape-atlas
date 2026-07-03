@@ -1,0 +1,106 @@
+# ESCAPE dataset config — GSE279162, BRAF-V600E MELANOMA (WM989) — melanoma anchor + CROSS-CLASS arms
+# WM989 (BRAF-V600E) FateMap-barcoded system: ONE barcoded naive population split and treated with
+# multiple drugs. We ingest the on-axis TARGETED arms (Dabrafenib BRAFi, Trametinib MEKi) AND the
+# CHEMO arms (Cisplatin = DNA crosslinker, Doxorubicin = topo-II) against 3 naive/sensitive replicates.
+# This enables the CROSS-CLASS CONVERGENCE test: do the SAME pre-existing clones/states survive
+# targeted AND chemo pressure? The non-drug stress arms (CoCl2 / Acid) remain EXCLUDED (stressors,
+# not therapies). Per-cell clones come from the Custom FateMap 'Lin' features in each matrix (tenx_mtx
+# splits Gene Expression from the barcode features). Origin call pools drug arms as 'resistant';
+# per-drug resolution for the convergence analysis is preserved in obs['condition'].
+accession: "GSE279162"
+system: "braf_melanoma"
+therapeutic_axis: "targeted"
+role: "anchor"
+pure_line: true                   # WM989 cell line (no stroma) -> mesenchymal cells are dedifferentiated melanoma
+pmid: ""                          # "Pre-existing cell states predict resistance to multiple treatments" (Cell Genomics 2026)
+modalities:
+  - "scRNA-seq"
+conditions:
+  - "untreated WM989 (sensitive; 3 replicates)"
+  - "dabrafenib (BRAFi) resistant"
+  - "trametinib (MEKi) resistant"
+  - "cisplatin (DNA-crosslink chemo) resistant"
+  - "doxorubicin (topo-II chemo) resistant"
+platform: "10x Genomics scRNA-seq (WM989 BRAF-V600E melanoma; CellRanger MTX)"
+license: "NCBI GEO public; confirm reuse terms in originating publication (Cell Genomics 2026)"
+source_url: "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279162"
+verification_status: "verified"
+n_cells: null
+notes: "FateMap WM989 BRAF-V600E; one barcoded naive population split across drugs. Ingested: naive x3 (2356/3186/4508 cells), dabrafenib 9910, trametinib 16882, + CHEMO arms cisplatin (GSM8563006) & doxorubicin (GSM8563007). Non-drug stress arms CoCl2 (GSM8563004) / Acid (GSM8563005) excluded. Per-cell clones from Custom FateMap 'Lin' features (argmax) -> lineage arm DOES run (heritability + survivor-priming). Cross-class convergence: are the same clones/states resistant to targeted AND chemo?"
+
+parse:
+  loader: "tenx_mtx"
+  gene_col: 2                     # features.tsv cols = [ensembl, SYMBOL, type]
+  lineage_feature_type: "Custom"  # FateMap 'Lin####' clonal barcodes live as Custom features
+  lineage_min_count: 2            # dominant barcode needs >=2 UMIs ...
+  lineage_min_frac: 0.5           # ... and >50% of a cell's barcode UMIs, else clone = NA
+  condition_col: "condition"
+  sample_col: "sample_name"
+  patient_id: ""                  # WM989 cell line
+  modality: "RNA"
+
+download:
+  tenx_base: "https://ftp.ncbi.nlm.nih.gov/geo/samples"
+  samples:
+    - {stem: "GSM8562999_Naive1",     gsm: "GSM8562999", condition: "naive",      sample_name: "WM989_naive1"}
+    - {stem: "GSM8563000_Naive2",     gsm: "GSM8563000", condition: "naive",      sample_name: "WM989_naive2"}
+    - {stem: "GSM8563001_Naive3",     gsm: "GSM8563001", condition: "naive",      sample_name: "WM989_naive3"}
+    - {stem: "GSM8563002_Dabrafenib", gsm: "GSM8563002", condition: "dabrafenib", sample_name: "WM989_dabrafenib"}
+    - {stem: "GSM8563003_Trametinib", gsm: "GSM8563003", condition: "trametinib", sample_name: "WM989_trametinib"}
+    - {stem: "GSM8563006_Cisplatin",  gsm: "GSM8563006", condition: "cisplatin",  sample_name: "WM989_cisplatin"}
+    - {stem: "GSM8563007_Doxorubicin", gsm: "GSM8563007", condition: "doxorubicin", sample_name: "WM989_doxorubicin"}
+
+phase_map:
+  "naive": "sensitive"
+  "dabrafenib": "resistant"        # BRAFi-resistant colonies (~1 month)  — TARGETED
+  "trametinib": "resistant"        # MEKi-resistant colonies              — TARGETED
+  "cisplatin": "resistant"         # cisplatin-resistant colonies         — CHEMO (DNA crosslink)
+  "doxorubicin": "resistant"       # doxorubicin-resistant colonies       — CHEMO (topo-II)
+
+qc:
+  min_genes_per_cell: 500
+  min_counts_per_cell: 1000
+  max_pct_mito: 20.0
+  min_cells_per_gene: 3
+
+embed:
+  n_top_genes: 2000
+  n_pcs: 30
+  n_neighbors: 15
+  leiden_resolution: 1.0
+  random_state: 0
+
+analysis:
+  de_contrast: {group: "resistant", reference: "sensitive"}
+  hallmark_gmt: "data/raw/_genesets/hallmark.gmt"
+  hallmark_url: "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020"
+  geneset_collection: "MSigDB_Hallmark_2020"
+  resistance_panel: ["MITF","AXL","NGFR","SOX10","PMEL","MLANA","TYR","DCT","EGFR","PDGFRB",
+                     "WNT5A","ZEB1","JUN","FOSL1","NT5E","SERPINE2","FN1","TGFBI"]
+
+# Cross-drug-class convergence (stage 04c): one barcoded naive population split across drug CLASSES.
+# Do resistance to TARGETED vs CHEMO draw on a shared pre-existing clonal reservoir + shared state?
+convergence:
+  baseline: "sensitive"             # phase_label of the naive/baseline cells (the reservoir)
+  clone_col: "lineage_barcode"
+  survivor_min_cells: 1             # clone counts as surviving an arm at >= this many cells
+  wellsampled_min_cells: 1          # clone-fate correlation only over clones observed in BOTH arms
+  state_fc_min: 0.5                 # gene is a state-DE gene if |log-FC vs naive| > this
+  drug_classes:
+    targeted: ["dabrafenib", "trametinib"]      # BRAFi / MEKi
+    chemo: ["cisplatin", "doxorubicin"]         # DNA-crosslink / topo-II
+
+mechanism:
+  lineage_barcode_col: "lineage_barcode"   # absent here -> no-lineage arm
+  na_tokens: ["NA", "0", "", "nan", "None"]
+  signature_top_n: 50
+  baseline_phase: "sensitive"
+  late_timepoint: "resistant"
+  clone_min_cells: 3
+  heritability_min_clone: 5
+  n_permutations: 200
+  n_null_genesets: 50
+  primed_tail_z: 2.0
+  random_state: 0
+
+dev_subsample: 0

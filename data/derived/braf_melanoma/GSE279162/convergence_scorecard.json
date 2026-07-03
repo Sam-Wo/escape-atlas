@@ -1,0 +1,59 @@
+{
+  "dataset": "GSE279162",
+  "system": "braf_melanoma",
+  "drug_classes": {
+    "targeted": [
+      "dabrafenib",
+      "trametinib"
+    ],
+    "chemo": [
+      "cisplatin",
+      "doxorubicin"
+    ]
+  },
+  "n_naive_clones": 1389,
+  "arms_depth": {
+    "dabrafenib": {
+      "clone_called_cells": 3673,
+      "survivor_clones": 266,
+      "clones_ge3_cells": 144
+    },
+    "trametinib": {
+      "clone_called_cells": 4490,
+      "survivor_clones": 223,
+      "clones_ge3_cells": 131
+    },
+    "cisplatin": {
+      "clone_called_cells": 6262,
+      "survivor_clones": 256,
+      "clones_ge3_cells": 46
+    },
+    "doxorubicin": {
+      "clone_called_cells": 1376,
+      "survivor_clones": 272,
+      "clones_ge3_cells": 68
+    }
+  },
+  "cross_class": {
+    "overlap_ratio_mean": 1.7293579429131223,
+    "overlap_hypergeom_p_max": 2.6137663098219007e-05,
+    "clonefate_rho_mean": 0.6473816590198227,
+    "state_fc_rho_mean": 0.5994066170231955
+  },
+  "within_class": {
+    "state_fc_rho_mean": 0.8287836372134882
+  },
+  "reservoir_shared": true,
+  "state_shared": true,
+  "verdict": "convergent (shared pre-existing reservoir + shared resistant state)",
+  "interpretation": "across drug classes (targeted/chemo): survivor clones overlap 1.73x above chance (max p=2.6e-05), per-clone fate correlates rho=+0.65 (clones seen in both arms); resistant-state correlation cross-class=+0.60 vs within-class=+0.83. => convergent (shared pre-existing reservoir + shared resistant state).",
+  "controls": [
+    "hypergeometric overlap vs chance (sampling-robust, presence-based)",
+    "clone-fate correlation restricted to clones observed in BOTH arms",
+    "cross-class vs within-class state similarity (batch-structure check)"
+  ],
+  "caveats": [
+    "drug arms bottleneck clones hard -> clone-fate reads are sampling-limited (rely on the observed-in-both correlation, not zero-filled enrichment)",
+    "arms are separate 10x runs -> state similarity carries a batch component; judged credible because cross-class < within-class (structure preserved)"
+  ]
+}

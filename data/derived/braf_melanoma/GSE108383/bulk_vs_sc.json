@@ -1,0 +1,163 @@
+{
+  "dataset": "GSE108383",
+  "system": "braf_melanoma",
+  "contrast": "resistant vs sensitive",
+  "bulk_view": {
+    "top_up": [
+      {
+        "gene": "DCT",
+        "log2fc": 1.76
+      },
+      {
+        "gene": "SDCBP",
+        "log2fc": 1.73
+      },
+      {
+        "gene": "FTH1",
+        "log2fc": 1.45
+      },
+      {
+        "gene": "TMSB4X",
+        "log2fc": 1.29
+      },
+      {
+        "gene": "IFI16",
+        "log2fc": 1.14
+      },
+      {
+        "gene": "COX7B",
+        "log2fc": 1.03
+      },
+      {
+        "gene": "FTL",
+        "log2fc": 1.02
+      },
+      {
+        "gene": "LGALS3",
+        "log2fc": 1.01
+      },
+      {
+        "gene": "CAPN3",
+        "log2fc": 1.01
+      },
+      {
+        "gene": "MLANA",
+        "log2fc": 1.0
+      },
+      {
+        "gene": "PGK1",
+        "log2fc": 0.96
+      },
+      {
+        "gene": "GDF15",
+        "log2fc": 0.93
+      },
+      {
+        "gene": "CCT5",
+        "log2fc": 0.87
+      },
+      {
+        "gene": "SUB1",
+        "log2fc": 0.81
+      },
+      {
+        "gene": "TIMM50",
+        "log2fc": 0.74
+      }
+    ],
+    "top_down": [
+      {
+        "gene": "CD74",
+        "log2fc": -1.8
+      },
+      {
+        "gene": "TIMP3",
+        "log2fc": -1.75
+      },
+      {
+        "gene": "SERPINE2",
+        "log2fc": -1.73
+      },
+      {
+        "gene": "CAPG",
+        "log2fc": -1.34
+      },
+      {
+        "gene": "HLA-DRA",
+        "log2fc": -1.33
+      },
+      {
+        "gene": "FXYD5",
+        "log2fc": -1.31
+      },
+      {
+        "gene": "MT2A",
+        "log2fc": -1.29
+      },
+      {
+        "gene": "MTRNR2L8",
+        "log2fc": -1.22
+      },
+      {
+        "gene": "TNFRSF12A",
+        "log2fc": -1.13
+      },
+      {
+        "gene": "LMNA",
+        "log2fc": -1.13
+      },
+      {
+        "gene": "SLC3A2",
+        "log2fc": -1.12
+      },
+      {
+        "gene": "CCND1",
+        "log2fc": -1.11
+      },
+      {
+        "gene": "MORC2-AS1",
+        "log2fc": -1.09
+      },
+      {
+        "gene": "PRNP",
+        "log2fc": -1.05
+      },
+      {
+        "gene": "BSG",
+        "log2fc": -1.01
+      }
+    ],
+    "n_de_genes_abs_log2fc_gt1": 24
+  },
+  "composition": {
+    "by_phase": {
+      "resistant": {
+        "Malignant (epithelial)": 0.315,
+        "Malignant (melanocytic)": 0.685
+      },
+      "sensitive": {
+        "Malignant (epithelial)": 0.469,
+        "Malignant (melanocytic)": 0.531
+      }
+    },
+    "dominant_shift": {
+      "cell_type": "Malignant (epithelial)",
+      "sensitive_frac": 0.469,
+      "resistant_frac": 0.315,
+      "delta": 0.154
+    },
+    "composition_shift": 0.154
+  },
+  "escape_score_by_phase": {
+    "sensitive": 0.404,
+    "resistant": 0.791
+  },
+  "single_cell_origin": {
+    "call": "unresolved",
+    "interpretation": "pre-existing back-projection withheld (depth-confounded baseline); induction NOT assessable (no time course / lineage; only endpoint states).  => origin: unresolved."
+  },
+  "bulk_would_conclude": "pseudobulk resistant-vs-sensitive DE headlines UP: DCT, SDCBP, FTH1, TMSB4X, IFI16, COX7B; DOWN: CD74, TIMP3, SERPINE2, CAPG, HLA-DRA, FXYD5 -- a bulk analyst reads this as an ACQUIRED resistance program (signature up in resistant).",
+  "single_cell_shows": "no cell-type composition shift to expose here (one malignant type), but bulk still cannot distinguish selection from induction: single-cell + lineage resolves the origin as 'unresolved' -- bulk would default to 'acquired'.",
+  "verdict": "bulk != single-cell: selection-vs-induction collapse",
+  "note": "Pseudobulk here uses the same FC-only method a bulk resistance paper would; the point is that the SAME cells give a different mechanistic conclusion at single-cell + lineage resolution. See docs/outline.md (claims ledger)."
+}
