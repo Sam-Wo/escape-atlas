@@ -1,0 +1,12 @@
+# Normalize text line endings to LF in the repo (avoids CRLF churn across OSes)
+* text=auto eol=lf
+
+# Derived data + any binary assets: never normalize
+*.parquet binary
+*.arrow binary
+*.gz binary
+*.h5 binary
+*.h5ad binary
+*.png binary
+*.jpg binary
+*.webp binary
