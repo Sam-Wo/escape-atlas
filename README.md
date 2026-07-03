@@ -13,6 +13,53 @@ committed and served. The site is client-side only — **no backend, no live com
 
 ---
 
+## Key findings
+
+**1 · A shared, pre-existing, *heritable* substrate for resistance — across drugs and cancers.**
+In lineage-barcoded experiments, a cell's **clonal identity predicts whether its descendants survive
+therapy** — in *both* EGFR-mutant lung cancer and BRAF-mutant melanoma. Resistance is not purely
+acquired under drug pressure; a heritable predisposition is already present in the untreated population.
+*(Solid: clone-fate heritability, gate-controlled, p≈0, replicated in two independent systems.)*
+
+**2 · Cross-drug-class convergence — different drugs, the same escapees.** *(the standout result)*
+In barcoded melanoma exposed to four drugs across two mechanistic classes (targeted BRAF/MEK inhibition
+vs. cisplatin/doxorubicin chemotherapy), the surviving cells **draw from the same pre-existing clonal
+reservoir** (survivor-clone overlap **1.7×**, hypergeometric p≈0) and **converge on a shared resistant
+state** (state correlation **ρ=0.60 across drug classes** vs. 0.83 within a class — the structure is
+preserved, so this is biology, not a batch artifact). A large part of "resistance" looks like a general
+survivor program that pre-exists and is selected by many stressors, not a drug-specific adaptation.
+
+**3 · Whether escape is "pre-existing" or "induced" *diverges* — and the atlas says which, where.**
+EGFR-TKI persistence is an **induced** program riding on that heritable substrate (a real treatment
+time-course shows induction; pseudotime↔real-time ρ≈0.3–0.5, replicated across two datasets/platforms).
+Melanoma resistance resolves as **pre-existing** (barcodes show heritable priming of survivors). The
+honest answer to the field's pre-existing-vs-induced debate is *"both, in proportions that depend on the
+drug and on what the experiment can resolve"* — which is exactly what an origin atlas should quantify.
+
+**4 · Immunotherapy resistance also looks pre-existing (exploratory).**
+In NSCLC patients who did **not** respond to an anti-PD-L1 combination, the *malignant* cells carry a
+coherent pre-existing immune-evasion program at baseline — reduced MHC-II antigen presentation
+(CD74/HLA-DR), reduced interferon response (IRF1, JAK2), increased EMT (VIM/AXL). This extends the
+shared-pre-existing-substrate theme into immunotherapy. *(Exploratory: 3 vs 4 patients, combo regimen.)*
+
+**5 · Bulk RNA-seq reaches the *wrong mechanism* on the same cells — the method result.**
+Run a conventional bulk-style analysis on the melanoma data and it concludes "acquired EMT-driven
+resistance." But **41% of that signature is a cell-type composition shift** (melanocytic cells falling
+from ~100% to ~59% of the sample), and lineage tracing shows the origin is **pre-existing selection, not
+induction**. Bulk cannot separate a change in *which cells are present* from *cells reprogramming*, nor
+selection from induction. That is why this atlas is built on single-cell + lineage — and the same trap
+fired live in the ICB analysis, where a naïve whole-sample signal turned out to be a stromal/immune
+composition artifact (caught and corrected).
+
+**6 · The controls are the point — two publication-grade errors caught before they became claims.**
+(a) A deposited per-cell "clone-call" file turned out to be cell-*hashing* demultiplexing, **not** lineage
+barcodes; treated as clones it manufactured a spurious pre-existing result — rejected. (b) A zero-filled
+correlation made one chemo drug look like a *distinct* reservoir; restricting to clones actually observed
+in both arms flipped the sign (it shares the reservoir). Every origin/convergence claim ships with negative
+controls and batch diagnostics — not mistaking batch effects for biology is the hard part, handled visibly.
+
+---
+
 ## What's here now
 
 | Treatment class | Indication | Origin result | Status |
