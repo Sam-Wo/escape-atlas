@@ -13,6 +13,8 @@ committed and served. The site is client-side only — **no backend, no live com
 
 ---
 
+![Visual abstract: pre-existing selection vs. induced plasticity, and what the atlas shows](docs/img/visual_abstract.svg)
+
 ## Key findings
 
 **1 · A shared, pre-existing, *heritable* substrate for resistance — across drugs and cancers.**
