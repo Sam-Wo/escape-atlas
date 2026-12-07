@@ -64,6 +64,8 @@ controls and batch diagnostics — not mistaking batch effects for biology is th
 
 ## What's here now
 
+![App screenshot: barcoded melanoma dataset coloured by escape phase](docs/img/app_screenshot.png)
+
 | Treatment class | Indication | Origin result | Status |
 |---|---|---|---|
 | **Targeted** (EGFR-TKI) | EGFR-NSCLC | induced program on a heritable substrate | ✅ solid (GSE150949 + GSE149383, replicated) |
